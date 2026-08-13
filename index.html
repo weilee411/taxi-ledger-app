@@ -364,16 +364,15 @@
           <div class="v tnum" id="netOnline568">$0</div>
         </div>
       </div>
-      <button type="button" class="btn ghost small" id="depositBtn568" style="width:100%;margin-top:8px;">✓ 入帳</button>
     </div>
 
     <div class="card">
       <h2>其他平台</h2>
-      <div class="field"><label id="label-uber">Uber</label><div class="inputgrp"><input type="text" inputmode="decimal" id="uber" placeholder="0"><button type="button" class="addbtn" data-target="uber">+</button><button type="button" class="addbtn deposit-btn" data-target="uber" aria-label="入帳">✓</button></div></div>
-      <div class="field"><label id="label-bolt">Bolt</label><div class="inputgrp"><input type="text" inputmode="decimal" id="bolt" placeholder="0"><button type="button" class="addbtn" data-target="bolt">+</button><button type="button" class="addbtn deposit-btn" data-target="bolt" aria-label="入帳">✓</button></div></div>
-      <div class="field"><label id="label-yoxi">yoxi</label><div class="inputgrp"><input type="text" inputmode="decimal" id="yoxi" placeholder="0"><button type="button" class="addbtn" data-target="yoxi">+</button><button type="button" class="addbtn deposit-btn" data-target="yoxi" aria-label="入帳">✓</button></div></div>
-      <div class="field"><label id="label-direct">直客</label><div class="inputgrp"><input type="text" inputmode="decimal" id="direct" placeholder="0"><button type="button" class="addbtn" data-target="direct">+</button><button type="button" class="addbtn deposit-btn" data-target="direct" aria-label="入帳">✓</button></div></div>
-      <div class="field"><label id="label-other">其他</label><div class="inputgrp"><input type="text" inputmode="decimal" id="other" placeholder="0"><button type="button" class="addbtn" data-target="other">+</button><button type="button" class="addbtn deposit-btn" data-target="other" aria-label="入帳">✓</button></div></div>
+      <div class="field"><label id="label-uber">Uber</label><div class="inputgrp"><input type="text" inputmode="decimal" id="uber" placeholder="0"><button type="button" class="addbtn" data-target="uber">+</button></div></div>
+      <div class="field"><label id="label-bolt">Bolt</label><div class="inputgrp"><input type="text" inputmode="decimal" id="bolt" placeholder="0"><button type="button" class="addbtn" data-target="bolt">+</button></div></div>
+      <div class="field"><label id="label-yoxi">yoxi</label><div class="inputgrp"><input type="text" inputmode="decimal" id="yoxi" placeholder="0"><button type="button" class="addbtn" data-target="yoxi">+</button></div></div>
+      <div class="field"><label id="label-direct">直客</label><div class="inputgrp"><input type="text" inputmode="decimal" id="direct" placeholder="0"><button type="button" class="addbtn" data-target="direct">+</button></div></div>
+      <div class="field"><label id="label-other">其他</label><div class="inputgrp"><input type="text" inputmode="decimal" id="other" placeholder="0"><button type="button" class="addbtn" data-target="other">+</button></div></div>
     </div>
 
     <div class="card">
@@ -500,18 +499,27 @@
         <button type="button" class="seg-btn" data-gran="day">天</button>
         <button type="button" class="seg-btn active" data-gran="week">週</button>
         <button type="button" class="seg-btn" data-gran="month">月</button>
+        <button type="button" class="seg-btn" data-gran="year">年</button>
       </div>
       <div class="yoy-nav" style="margin-top:12px;">
         <button type="button" class="cal-nav small" id="statsPrevBtn" aria-label="上一期">‹</button>
         <label class="yoy-label-btn" for="statsJumpDate">
           <span class="yoy-label" id="statsCurLabel"></span>
-          <input type="date" id="statsJumpDate" class="jump-overlay" aria-label="跳到指定天/週/月">
+          <input type="date" id="statsJumpDate" class="jump-overlay" aria-label="跳到指定天/週/月/年">
         </label>
         <button type="button" class="cal-nav small" id="statsNextBtn" aria-label="下一期">›</button>
       </div>
       <div class="hero" style="margin-top:12px;">
         <div class="k">預估收入(已扣568抽成)</div>
         <div class="v tnum" id="statsCurTotal">$0</div>
+      </div>
+      <div style="margin-top:16px;">
+        <h3 style="margin:0 0 8px;">各平台收入分佈</h3>
+        <div class="hero" style="margin-bottom:12px;">
+          <div class="k">平台收入加總</div>
+          <div class="v tnum" id="homePlatformDistTotal">$0</div>
+        </div>
+        <div id="homePlatformDist"></div>
       </div>
     </div>
 
@@ -1025,30 +1033,6 @@
       delete freshFocus[id];
     });
   });
-  document.querySelectorAll('.deposit-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-target');
-      var amount = num(id);
-      if (!amount) return;
-      quickAddDeposit(id, amount, editingDate);
-      var original = btn.textContent;
-      btn.textContent = '已';
-      btn.disabled = true;
-      setTimeout(function () { btn.textContent = original; btn.disabled = false; }, 1500);
-      renderReconStatusCard();
-    });
-  });
-  document.getElementById('depositBtn568').addEventListener('click', function () {
-    var amount = calcNetOnline568(num('cash568'), num('online568'));
-    if (!amount) return;
-    quickAddDeposit('568', amount, editingDate);
-    var btn = document.getElementById('depositBtn568');
-    var original = btn.textContent;
-    btn.textContent = '已新增 ✓';
-    btn.disabled = true;
-    setTimeout(function () { btn.textContent = original; btn.disabled = false; }, 1500);
-    renderReconStatusCard();
-  });
   ['startTime', 'endTime'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () { clearSavedFeedback(); updateLiveCalc(); });
   });
@@ -1369,6 +1353,9 @@
     var days = loadDays().filter(function (d) { return d.date !== entry.date; });
     days.push(entry);
     saveDays(days);
+    upsertAutoDeposit('cash568', entry.cash568, entry.date);
+    upsertAutoDeposit('direct', entry.direct, entry.date);
+    upsertAutoDeposit('other', entry.other, entry.date);
     updateDeleteBtn();
     renderCalendar();
     renderTodayPlatformDist();
@@ -1542,6 +1529,38 @@
     document.getElementById('statsCurLabel').textContent = formatRangeLabel(statsGranularity, range);
     document.getElementById('statsCurTotal').textContent = fmt(sum);
     document.getElementById('statsJumpDate').value = formatDateStr(range.start);
+    renderHomePlatformDist(days, range);
+  }
+
+  function renderHomePlatformDist(days, range) {
+    var labels = loadLabels();
+    var sums = {};
+    ids.forEach(function (id) { sums[id] = 0; });
+    var startStr = formatDateStr(range.start), endStr = formatDateStr(range.end);
+    days.forEach(function (d) {
+      if (d.date < startStr || d.date > endStr) return;
+      sums.cash568 += d.cash568 || 0;
+      sums.online568 += calcNetOnline568(d.cash568 || 0, d.online568 || 0);
+      ['uber', 'bolt', 'yoxi', 'direct', 'other'].forEach(function (id) { sums[id] += d[id] || 0; });
+    });
+    var total = ids.reduce(function (s, id) { return s + sums[id]; }, 0);
+    document.getElementById('homePlatformDistTotal').textContent = fmt(total);
+    var container = document.getElementById('homePlatformDist');
+    container.innerHTML = '';
+    if (total <= 0) {
+      container.innerHTML = '<p class="empty">這段期間還沒有收入紀錄</p>';
+      return;
+    }
+    ids.forEach(function (id) {
+      if (sums[id] <= 0) return;
+      var pct = Math.round((sums[id] / total) * 100);
+      var row = document.createElement('div');
+      row.className = 'dist-row';
+      row.innerHTML =
+        '<div class="dist-top"><span class="lab">' + labels[id] + '</span><span class="val tnum">' + fmt(sums[id]) + ' · ' + pct + '%</span></div>' +
+        '<div class="dist-bar-track"><div class="dist-bar-fill" style="width:' + pct + '%"></div></div>';
+      container.appendChild(row);
+    });
   }
 
   function renderTodayPlatformDist() {
@@ -1715,7 +1734,7 @@
   });
 
   // ---- 對帳(逐日累加,不配對;568/Uber/Bolt/yoxi/直客都可以選) ----
-  var RECON_PLATFORMS = ['568', 'uber', 'bolt', 'yoxi', 'direct', 'other'];
+  var RECON_PLATFORMS = ['568', 'cash568', 'uber', 'bolt', 'yoxi', 'direct', 'other'];
   var RECON_KEY = 'taxiLedgerBankDeposits';
   var RECON_KEY_LEGACY_568 = 'taxiLedgerBankDeposits568'; // 舊版只有568時的key,讀一次做遷移用
   var OPENING_KEY = 'taxiLedgerOpeningBalance';
@@ -1749,6 +1768,20 @@
     if (!amount) return;
     var deposits = loadDeposits();
     deposits.push({ id: uniqueId('d'), amount: amount, date: dateStr, platform: platform, accountId: '', createdAt: new Date().toISOString() });
+    saveDepositsList(deposits);
+  }
+
+  function upsertAutoDeposit(platform, amount, dateStr) {
+    var deposits = loadDeposits();
+    var existing = deposits.find(function (d) { return d.platform === platform && d.date === dateStr; });
+    deposits = deposits.filter(function (d) { return d.platform !== platform || d.date !== dateStr; });
+    if (amount) {
+      var deposit = existing ? Object.assign({}, existing) : { id: uniqueId('d'), accountId: '', createdAt: new Date().toISOString() };
+      deposit.platform = platform;
+      deposit.amount = amount;
+      deposit.date = dateStr;
+      deposits.push(deposit);
+    }
     saveDepositsList(deposits);
   }
 
