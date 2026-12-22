@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taxi-ledger-v44';
+const CACHE_NAME = 'taxi-ledger-v45';
 const ASSETS = [
   './',
   './index.html',

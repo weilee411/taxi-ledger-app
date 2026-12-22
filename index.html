@@ -18,7 +18,7 @@
     --border:#D4DCD3; --accent:#2B6A78; --accent-ink:#FFFFFF; --income:#2F8F5B; --expense:#B5502F; --pending:#A97A26;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#101512; --surface:#182420; --surface-alt:#212D28; --ink:#E8EEE9; --ink-muted:#8FA097; --border:#2A362F; --accent:#6BB8C7; --accent-ink:#0A2126; --income:#57C98A; --expense:#E28A63; --pending:#E0AD68; }
+    :root { --bg:#0f1513; --surface:#18211f; --surface-alt:#212c29; --ink:#eaf1ef; --ink-muted:#93a49f; --border:#2b3734; --accent:#6cbcc8; --accent-ink:#0b2226; --income:#4fd18c; --expense:#f08a5d; --pending:#e3a64b; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); min-height: 100vh; min-height: 100dvh; }
@@ -227,6 +227,103 @@
   .txn-detail-icons .btn { flex:1; }
 
   .foot { text-align:center; font-size: 12px; color: var(--ink-muted); margin: 24px 0 4px; line-height:1.6; }
+
+  .card { border-radius: 18px; }
+  .card h2 { text-transform: none; letter-spacing: 0; font-size: 15px; }
+  .card h2.withbtn { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  h1 { font-size: 26px; font-weight: 900; line-height: 1.1; }
+  .gearbtn { width:44px; height:44px; border-radius:12px; }
+  .btn { min-height:52px; }
+  .btn.small, .btn.ghost.small { min-height:44px; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .stat { text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; }
+  .card .stat { background:var(--surface-alt); border:0; }
+  .card .stats:last-child { margin-bottom:0; }
+  .card .stat .k { font-size:13px; text-transform:none; }
+  .stat .v { font-size:22px; font-weight:900; }
+  .stat input.stat-input { border:0; border-bottom:1px dashed var(--ink-muted); border-radius:0; background:transparent; font-size:18px; font-weight:900; min-height:34px; min-width:0; }
+  button.stat.tbtn { font-family:inherit; color:var(--ink); border:1px dashed var(--border); min-height:64px; cursor:pointer; }
+  button.stat.tbtn .v { color:var(--accent); }
+  .chipbtn { min-height:44px; padding:0 12px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); color:var(--ink); font:700 15px/1.2 inherit; font-family:inherit; cursor:pointer; }
+  .chipbtn.on { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .fleet-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .fleet-row .chipbtn { padding:0 2px; font-size:14px; }
+
+  .datebar { position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -16px 0; padding:max(8px, env(safe-area-inset-top)) 16px 10px; border-bottom:1px solid var(--border); }
+  .dtop { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
+  .dtop .chipbtn { flex:none; padding:0 10px; }
+  .monthbtn { flex:1; min-width:0; min-height:44px; background:none; border:0; color:var(--ink); font-family:inherit; font-weight:900; font-size:16px; white-space:nowrap; cursor:pointer; padding:0; }
+  .monthbtn i { font-style:normal; color:var(--accent); display:inline-block; }
+  .monthbtn.open i { transform:rotate(180deg); }
+  .wbtn { width:36px; min-height:44px; flex:none; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); font-size:20px; font-weight:900; color:var(--accent); cursor:pointer; padding:0; }
+  .strip { overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .track { display:flex; width:300%; transform:translateX(-33.3333%); will-change:transform; }
+  .wkp { flex:0 0 33.3333%; min-width:0; padding:0 3px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+  .day { min-width:0; height:66px; border-radius:14px; background:var(--surface); border:1px solid var(--border); color:var(--ink); font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:0; cursor:pointer; }
+  .day small { font-size:12px; color:var(--ink-muted); }
+  .day b { font-size:19px; font-weight:900; line-height:1.1; }
+  .day i { width:6px; height:6px; border-radius:3px; }
+  .day.has i { background:var(--accent); }
+  .day.rest i { background:var(--pending); }
+  .day.today { border-color:var(--accent); }
+  .day.on { background:var(--accent); border-color:var(--accent); }
+  .day.on small, .day.on b { color:var(--accent-ink); }
+  .day.on i { background:var(--accent-ink); }
+  .day.fut:not(.on) b { color:var(--ink-muted); }
+  .mcal { margin-top:10px; }
+  .mcal .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .mcal .g { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }
+  .mcal .w { font-size:12px; color:var(--ink-muted); padding:2px 0; }
+  .mcal button.d { position:relative; min-height:44px; border:0; border-radius:10px; background:var(--surface-alt); color:var(--ink); font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; padding:0; }
+  .mcal button.d.has::after, .mcal button.d.rest::after { content:''; position:absolute; left:50%; bottom:5px; width:5px; height:5px; margin-left:-2.5px; border-radius:3px; background:var(--accent); }
+  .mcal button.d.rest::after { background:var(--pending); }
+  .mcal button.d.on { background:var(--accent); color:var(--accent-ink); }
+  .mcal button.d.on::after { background:var(--accent-ink); }
+  .mcal button.d.today { outline:1px solid var(--accent); }
+  .dtitle { font-size:20px; font-weight:900; margin:16px 0 10px; }
+  .dtitle span { font-size:14px; color:var(--accent); font-weight:700; margin-left:6px; }
+  .headline { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }
+  .headline small { font-size:13px; color:var(--ink-muted); }
+  .headline b { display:block; font-size:36px; font-weight:900; line-height:1.15; }
+  .headline .side { text-align:right; }
+  .headline .side b { font-size:22px; color:var(--expense); }
+  .lrow { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--border); }
+  .lrow span:last-child { font-weight:700; font-variant-numeric:tabular-nums; }
+  .neg-amt { color:var(--expense); }
+
+  .daterow { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
+  .daterow .datebtn { flex:1; min-height:44px; background:none; border:0; color:var(--ink); font-family:inherit; font-weight:900; font-size:17px; text-decoration:underline dotted var(--accent); text-underline-offset:5px; cursor:pointer; }
+
+  .sheet-ov { position:fixed; inset:0; background:rgba(0,0,0,.66); z-index:60; display:flex; align-items:flex-end; justify-content:center; }
+  .sheet-ov[hidden] { display:none; }
+  .sheet { background:var(--surface); width:100%; max-width:480px; border-radius:20px 20px 0 0; padding:18px 16px calc(20px + env(safe-area-inset-bottom)); max-height:88vh; overflow-y:auto; }
+  .shead { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .shead h3 { flex:1; margin:0; font-size:20px; }
+  .wheel { position:relative; display:flex; justify-content:center; align-items:center; gap:4px; height:220px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); }
+  .wsel { position:absolute; left:0; right:0; top:88px; height:44px; background:var(--surface-alt); border-radius:12px; }
+  .wcol { position:relative; width:90px; height:220px; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; padding:88px 0; overscroll-behavior:contain; }
+  .wcol::-webkit-scrollbar { display:none; }
+  .wit { height:44px; line-height:44px; text-align:center; font-size:24px; font-weight:700; color:var(--ink-muted); scroll-snap-align:center; font-variant-numeric:tabular-nums; }
+  .wit.on { color:var(--ink); font-size:30px; font-weight:900; }
+  .wcolon { position:relative; font-size:28px; font-weight:900; }
+  .tok { width:60px; height:60px; border-radius:30px; border:0; background:var(--accent); color:var(--accent-ink); font-size:28px; font-weight:900; cursor:pointer; }
+
+  .recon-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:10px; margin:12px 0 10px; }
+  .recon-grid .recon-field { margin:0; }
+  .recon-grid .recon-field input.big-amount { font-size:30px; font-weight:900; min-height:64px; text-align:right; }
+  .recon-grid.two { grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin-top:0; }
+  .pendbox { background:var(--surface-alt); border-radius:14px; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; transition:background .4s; min-width:0; }
+  .pendbox small { color:var(--ink-muted); font-size:13px; }
+  .pendbox b { font-size:24px; font-weight:900; line-height:1.2; color:var(--income); font-variant-numeric:tabular-nums; }
+  .pendbox b.neg { color:var(--expense); }
+  .pendbox.flash { background:rgba(79,209,140,.3); }
+  .toast { background:rgba(79,209,140,.16); color:var(--income); border-radius:12px; padding:10px 12px; margin:10px 0 0; font-size:15px; font-weight:700; }
+  .toast:empty { display:none; }
+  .delbtn { min-width:44px; min-height:44px; border:0; background:none; color:var(--ink-muted); font-size:18px; cursor:pointer; margin-left:6px; }
+  #accountList:not(.sorting) .account-reorder { display:none; }
+  .account-move-btn { width:36px; height:30px; line-height:30px; }
+  #settingsPanel { z-index:40; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
@@ -276,23 +373,37 @@
     </div>
   </div>
 
-  <div class="card" id="settingsPanel" style="display:none">
-    <h2>平台名稱設定</h2>
-    <p class="settings-hint">改了以後,表單欄位跟下面的日曆都會換成新名稱;原始資料的欄位本身不受影響,不會弄丟舊紀錄。</p>
-    <div class="field settings-row"><label>現金項目(預設:568 現金)</label><input type="text" id="set-cash568" maxlength="10"></div>
-    <div class="field settings-row"><label>線上支付項目(預設:568 綁定)</label><input type="text" id="set-online568" maxlength="10"></div>
-    <div class="field settings-row"><label>平台 1(預設:Uber)</label><input type="text" id="set-uber" maxlength="10"></div>
-    <div class="field settings-row"><label>平台 2(預設:Bolt)</label><input type="text" id="set-bolt" maxlength="10"></div>
-    <div class="field settings-row"><label>平台 3(預設:yoxi)</label><input type="text" id="set-yoxi" maxlength="10"></div>
-    <div class="field settings-row"><label>平台 4(預設:直客)</label><input type="text" id="set-direct" maxlength="10"></div>
-    <div class="field settings-row"><label>平台 5(預設:其他)</label><input type="text" id="set-other" maxlength="10"></div>
-    <div style="display:flex; gap:8px; margin-top:14px;">
-      <button type="button" class="btn ghost small" id="settingsCancelBtn" style="flex:1">取消</button>
-      <button type="button" class="btn small" id="settingsSaveBtn" style="flex:1">儲存名稱</button>
-    </div>
-
-    <div style="border-top:1px solid var(--border); margin:16px 0 0; padding-top:14px;">
-      <h2>支出分類設定</h2>
+  <div id="settingsPanel" class="detail-overlay" style="display:none">
+    <div id="settingsMain">
+      <div class="detail-overlay-header"><span style="text-align:left">設定</span><button type="button" class="btn ghost small" id="settingsCloseBtn">關閉</button></div>
+      <div style="padding:0 16px 100px;">
+        <button type="button" class="btn" id="exportBtn">匯出 JSON</button>
+        <p class="settings-hint" style="margin-top:8px">匯出一個檔案存到 iCloud Drive / Google Drive,換裝置或需要還原時用「匯入備份」讀回來。</p>
+        <button type="button" class="chipbtn" id="openingOpenBtn" style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;min-height:52px"><span>期初待收款</span><span>›</span></button>
+        <div class="card">
+          <h2>匯入備份</h2>
+          <p class="settings-hint">匯入是合併(照日期蓋掉同一天),不會清空其他資料。</p>
+          <button type="button" class="btn ghost small" id="importBtn" style="width:100%">匯入備份</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none">
+        </div>
+        <div class="card">
+          <h2>平台名稱設定</h2>
+          <p class="settings-hint">改了以後,表單欄位會換成新名稱;原始資料的欄位本身不受影響,不會弄丟舊紀錄。</p>
+          <div class="field settings-row"><label>Uber</label><input type="text" id="set-uber" maxlength="10"></div>
+          <div class="field settings-row"><label>yoxi 綁定</label><input type="text" id="set-yoxi" maxlength="10"></div>
+          <div class="field settings-row"><label>yoxi 現金</label><input type="text" id="set-yoxicash" maxlength="10"></div>
+          <div class="field settings-row"><label>568 現金</label><input type="text" id="set-cash568" maxlength="10"></div>
+          <div class="field settings-row"><label>568 綁定</label><input type="text" id="set-online568" maxlength="10"></div>
+          <div class="field settings-row"><label>Bolt</label><input type="text" id="set-bolt" maxlength="10"></div>
+          <div class="field settings-row"><label>直客</label><input type="text" id="set-direct" maxlength="10"></div>
+          <div class="field settings-row"><label>小費/其他</label><input type="text" id="set-other" maxlength="10"></div>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button type="button" class="btn ghost small" id="settingsCancelBtn" style="flex:1">取消</button>
+            <button type="button" class="btn small" id="settingsSaveBtn" style="flex:1">儲存名稱</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>支出分類設定</h2>
       <div class="field settings-row"><label>分類 1(預設:加油)</label><input type="text" id="set-cat-fuel" maxlength="10"></div>
       <div class="field settings-row"><label>分類 2(預設:停車過路)</label><input type="text" id="set-cat-parking" maxlength="10"></div>
       <div class="field settings-row"><label>分類 3(預設:保養維修)</label><input type="text" id="set-cat-maintenance" maxlength="10"></div>
@@ -303,42 +414,50 @@
         <button type="button" class="btn ghost small" id="catSettingsCancelBtn" style="flex:1">取消</button>
         <button type="button" class="btn small" id="catSettingsSaveBtn" style="flex:1">儲存分類名稱</button>
       </div>
-    </div>
-
-    <div style="border-top:1px solid var(--border); margin:16px 0 0; padding-top:14px;">
-      <h2>資料備份</h2>
-      <p class="settings-hint">匯出一個檔案存到 iCloud Drive / Google Drive,換裝置或需要還原時用「匯入備份」讀回來。匯入是合併(照日期蓋掉同一天),不會清空其他資料。</p>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn ghost small" id="exportBtn" style="flex:1">匯出備份</button>
-        <button type="button" class="btn ghost small" id="importBtn" style="flex:1">匯入備份</button>
+    
+        </div>
       </div>
-      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+    <div id="settingsOpening" style="display:none">
+      <div class="detail-overlay-header"><button type="button" class="btn ghost small" id="openingBackBtn">‹ 上一頁</button><span>期初待收款</span><button type="button" class="btn ghost small" id="openingCloseBtn">關閉</button></div>
+      <div style="padding:0 16px 100px;">
+        <div class="toast" id="openingMsg" style="margin:0 0 10px"></div>
+        <p class="settings-hint">開始用對帳以前就還沒入帳的舊收入,設一次起點就好。這天之前的資料不會被刪除,只是不列入對帳累加。</p>
+        <div class="fleet-row" id="openingFleetRow"></div>
+        <div id="openingBalanceDisplay" style="margin:12px 0;font-weight:700"></div>
+        <div class="recon-field"><label for="openingAmount">金額</label><input type="text" inputmode="decimal" id="openingAmount" placeholder="0"></div>
+        <div class="recon-field"><label for="openingDate">日期</label><input type="date" id="openingDate"></div>
+        <div class="recon-field"><label for="openingNote">備註(選填)</label><input type="text" id="openingNote" placeholder="例如:舊帳太亂,重新起算"></div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" id="openingSaveBtn" style="flex:1">儲存期初待收款</button>
+          <button type="button" class="btn ghost small" id="openingClearBtn" style="display:none;">清除</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <div id="tab-today">
-    <p class="home-date-label" id="todayDateLabel"></p>
     <div class="edit-banner" id="editBanner">
       <span id="editingDateLabel"></span>
       <button class="btn small ghost" id="backToToday">回到今天</button>
     </div>
 
+    <div class="daterow">
+      <button type="button" class="wbtn" id="ioPrevBtn" aria-label="前一天">‹</button>
+      <button type="button" class="datebtn" id="ioDateBtn"></button>
+      <button type="button" class="wbtn" id="ioNextBtn" aria-label="後一天">›</button>
+    </div>
+    <button type="button" class="btn punchBtn" style="margin-bottom:14px"></button>
+
     <div class="card">
       <h2>工時與里程</h2>
-      <div class="punch-times">
-        <div class="punch-time-col"><span class="punch-time-label">上線時間</span><input type="time" id="startTime"></div>
-        <div class="punch-time-col"><span class="punch-time-label">收工時間</span><input type="time" id="endTime"></div>
+      <input type="hidden" id="startTime"><input type="hidden" id="endTime">
+      <div class="stats">
+        <button type="button" class="stat tbtn" data-time="startTime"><span class="k">上班</span><span class="v tnum" id="ioStart">--:--</span></button>
+        <button type="button" class="stat tbtn" data-time="endTime"><span class="k">下班</span><span class="v tnum" id="ioEnd">--:--</span></button>
+        <label class="stat"><span class="k">里程(km)</span><input type="text" inputmode="decimal" id="mileage" placeholder="0" class="stat-input"></label>
       </div>
-      <div class="hero-row" style="margin-top:10px;">
-        <div class="hero" style="flex:1;">
-          <div class="k" id="totalHoursLabel">今日總工時</div>
-          <div class="v tnum" id="totalHours">0.0</div>
-        </div>
-        <div class="hero" style="flex:1;">
-          <div class="k">單日里程(km)</div>
-          <input type="text" inputmode="decimal" id="mileage" placeholder="0" class="hero-input">
-        </div>
-      </div>
+      <div class="hero"><div class="k" id="totalHoursLabel">今日總工時</div><div class="v tnum" id="totalHours">0.0</div></div>
     </div>
 
     <div class="stats">
@@ -348,31 +467,24 @@
     </div>
 
     <div class="card">
-      <h2>568 平台派單</h2>
+      <h2>收入</h2>
+      <div class="field"><label id="label-uber">Uber</label><div class="inputgrp"><input type="text" inputmode="decimal" id="uber" placeholder="0"><button type="button" class="addbtn" data-target="uber">+</button></div></div>
+      <div class="field"><label id="label-yoxi">yoxi 綁定</label><div class="inputgrp"><input type="text" inputmode="decimal" id="yoxi" placeholder="0"><button type="button" class="addbtn" data-target="yoxi">+</button></div></div>
+      <div class="field"><label id="label-yoxicash">yoxi 現金</label><div class="inputgrp"><input type="text" inputmode="decimal" id="yoxicash" placeholder="0"><button type="button" class="addbtn" data-target="yoxicash">+</button></div></div>
       <div class="field"><label id="label-cash568">568 現金</label><div class="inputgrp"><input type="text" inputmode="decimal" id="cash568" placeholder="0"><button type="button" class="addbtn" data-target="cash568">+</button></div></div>
       <div class="field"><label id="label-online568">568 綁定</label><div class="inputgrp"><input type="text" inputmode="decimal" id="online568" placeholder="0"><button type="button" class="addbtn" data-target="online568">+</button></div></div>
+      <div class="field"><label id="label-bolt">Bolt</label><div class="inputgrp"><input type="text" inputmode="decimal" id="bolt" placeholder="0"><button type="button" class="addbtn" data-target="bolt">+</button></div></div>
+      <div class="field"><label id="label-direct">直客</label><div class="inputgrp"><input type="text" inputmode="decimal" id="direct" placeholder="0"><button type="button" class="addbtn" data-target="direct">+</button></div></div>
+      <div class="field"><label id="label-other">其他</label><div class="inputgrp"><input type="text" inputmode="decimal" id="other" placeholder="0"><button type="button" class="addbtn" data-target="other">+</button></div></div>
+      <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:6px">
       <div class="subrow"><span class="lab" id="label-cut-cash568">568 現金 15%</span><span class="amt tnum" id="cut568Cash">-$0</span></div>
       <div class="subrow"><span class="lab" id="label-cut-online568">568 綁定 15%</span><span class="amt tnum" id="cut568Online">-$0</span></div>
       <div class="subrow"><span class="lab">15% 合計</span><span class="amt tnum" id="cut568Total">-$0</span></div>
-      <div class="hero-row">
-        <div class="hero" style="flex:1;">
-          <div class="k">568 總入帳</div>
-          <div class="v tnum" id="total568">$0</div>
-        </div>
-        <div class="hero" style="flex:1;">
-          <div class="k">預估銀行入帳</div>
-          <div class="v tnum" id="netOnline568">$0</div>
-        </div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>其他平台</h2>
-      <div class="field"><label id="label-uber">Uber</label><div class="inputgrp"><input type="text" inputmode="decimal" id="uber" placeholder="0"><button type="button" class="addbtn" data-target="uber">+</button></div></div>
-      <div class="field"><label id="label-bolt">Bolt</label><div class="inputgrp"><input type="text" inputmode="decimal" id="bolt" placeholder="0"><button type="button" class="addbtn" data-target="bolt">+</button></div></div>
-      <div class="field"><label id="label-yoxi">yoxi</label><div class="inputgrp"><input type="text" inputmode="decimal" id="yoxi" placeholder="0"><button type="button" class="addbtn" data-target="yoxi">+</button></div></div>
-      <div class="field"><label id="label-direct">直客</label><div class="inputgrp"><input type="text" inputmode="decimal" id="direct" placeholder="0"><button type="button" class="addbtn" data-target="direct">+</button></div></div>
-      <div class="field"><label id="label-other">其他</label><div class="inputgrp"><input type="text" inputmode="decimal" id="other" placeholder="0"><button type="button" class="addbtn" data-target="other">+</button></div></div>
+      <div class="hero-row">
+        <div class="hero" style="flex:1;"><div class="k">568 總入帳</div><div class="v tnum" id="total568">$0</div></div>
+        <div class="hero" style="flex:1;"><div class="k">預估銀行入帳</div><div class="v tnum" id="netOnline568">$0</div></div>
+      </div>
     </div>
 
     <div class="card">
@@ -434,60 +546,50 @@
   <button type="button" class="fab-save-round" id="saveBtn" style="display:none;" aria-label="儲存今天">✓</button>
 
   <div id="tab-home" style="display:none">
-    <p class="home-date-label" id="homeDateLabel"></p>
-
-    <div class="card">
-      <h2>工時與里程</h2>
-      <div class="punch-dayoff-row">
-        <button type="button" class="btn" id="punchBtn">▶ 打卡上班</button>
-        <button type="button" class="btn ghost dayoff-btn" id="dayOffToggle">🏖 標記為休假日</button>
+    <div class="datebar">
+      <div class="dtop">
+        <button type="button" class="wbtn" id="wkPrevBtn" aria-label="上一週">‹</button>
+        <button type="button" class="monthbtn" id="monthBtn"><span id="monthText"></span> <i>▾</i></button>
+        <button type="button" class="wbtn" id="wkNextBtn" aria-label="下一週">›</button>
+        <button type="button" class="chipbtn" id="yesterdayBtn">昨天</button>
+        <button type="button" class="chipbtn" id="todayBtn">今天</button>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="k">今日上班</div><div class="v tnum" id="homeTodayStart">--:--</div></div>
-        <div class="stat"><div class="k">今日下班</div><div class="v tnum" id="homeTodayEnd">--:--</div></div>
-        <div class="stat"><div class="k">今日總工時</div><div class="v tnum" id="homeTodayHours">0.0</div></div>
-      </div>
-      <div class="stats" style="margin-top:10px;">
-        <div class="stat"><div class="k">本週總工時</div><div class="v tnum" id="weekHours">0.0</div></div>
-        <div class="stat"><div class="k">本月總工時</div><div class="v tnum" id="monthHours">0.0</div></div>
-        <div class="stat">
-          <div class="k">今日里程(km)</div>
-          <input type="text" inputmode="decimal" id="homeMileage" placeholder="0" class="stat-input">
-        </div>
-      </div>
+      <div class="strip" id="strip"><div class="track" id="track"></div></div>
+      <div id="homeCal"></div>
     </div>
 
-    <div class="card">
-      <h2>當天收支</h2>
-      <div class="seg-group" id="homeTodayTabGroup">
-        <button type="button" class="seg-btn active" data-subtab="income">收入</button>
-        <button type="button" class="seg-btn" data-subtab="expense">支出</button>
-      </div>
-      <div class="hero" id="homeTodayIncomeBlock" style="margin-top:12px;">
-        <div class="k">今日預估收入</div>
-        <div class="v tnum" id="homeTodayIncome">$0</div>
-      </div>
-      <div class="hero" id="homeTodayExpenseBlock" style="display:none; margin-top:12px;">
-        <div class="k">今日支出</div>
-        <div class="v tnum" id="homeTodayExpense">$0</div>
-      </div>
+    <p class="dtitle" id="dayTitle"></p>
+    <div class="punch-dayoff-row">
+      <button type="button" class="btn punchBtn"></button>
+      <button type="button" class="btn ghost dayoff-btn" id="dayOffToggle"></button>
     </div>
+    <div class="card" id="homeNotice"><p class="empty" id="homeNoticeText"></p></div>
 
-    <div class="card" id="calendarCard">
-      <h2>日曆</h2>
-      <div class="cal-topbar">
-        <button type="button" class="cal-nav" id="calPrevBtn" aria-label="上個月">‹</button>
-        <div class="cal-mid">
-          <label class="yoy-label-btn" for="calJumpDate">
-            <span class="cal-month-label" id="calMonthLabel"></span>
-            <input type="date" class="jump-overlay" id="calJumpDate" aria-label="跳到日期">
-          </label>
+    <div id="homeDayBody">
+      <div class="card">
+        <h2>工時與里程</h2>
+        <div class="stats">
+          <button type="button" class="stat tbtn" data-time="startTime"><span class="k">上班</span><span class="v tnum" id="homeStart">--:--</span></button>
+          <button type="button" class="stat tbtn" data-time="endTime"><span class="k">下班</span><span class="v tnum" id="homeEnd">--:--</span></button>
+          <div class="stat"><div class="k">總工時</div><div class="v tnum" id="homeHours">0.0</div></div>
         </div>
-        <button type="button" class="cal-nav" id="calNextBtn" aria-label="下個月">›</button>
+        <div class="stats">
+          <div class="stat"><div class="k">本週工時</div><div class="v tnum" id="weekHours">0.0</div></div>
+          <div class="stat"><div class="k">本月工時</div><div class="v tnum" id="monthHours">0.0</div></div>
+          <label class="stat"><span class="k">里程(km)</span><input type="text" inputmode="decimal" id="homeMileage" placeholder="0" class="stat-input"></label>
+        </div>
       </div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div class="cal-legend"><span class="dot"></span> 有紀錄的日期 · 點格子跳去那天編輯</div>
-      <div class="cal-legend"><span class="dot" style="background:var(--pending);"></span> 休假日</div>
+
+      <div class="card">
+        <h2 class="withbtn"><span>收入</span><button type="button" class="btn ghost small" id="editDayBtn">記這天收支 →</button></h2>
+        <div class="headline">
+          <div><small>預估收入(已扣 568 抽成)</small><b class="tnum" id="homeIncome">$0</b></div>
+          <div class="side"><small>支出</small><b class="tnum" id="homeExpense">$0</b></div>
+        </div>
+        <div id="homeIncomeRows" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card" id="homeExpenseCard"><h2>支出</h2><div id="homeExpenseRows"></div></div>
     </div>
 
     <div class="card">
@@ -527,41 +629,24 @@
 
   <div id="tab-recon" style="display:none">
     <div class="card">
-      <h2>對帳</h2>
-      <select class="recon-platform-select" id="reconPlatformSelect"></select>
-      <p class="settings-hint" id="reconIntro">逐日累加,不配對——預估入帳金額自動從「今日輸入」帶入,只需要記銀行實際入帳。</p>
-      <div class="hero">
-        <div class="k">尚未入帳</div>
-        <div class="v tnum" id="reconOutstanding">$0</div>
+      <h2 id="reconFormTitle" style="display:none"></h2>
+      <div class="fleet-row" id="reconFleetRow"></div>
+      <div class="recon-grid">
+        <div class="recon-field"><label for="reconAmount">這次入帳金額</label><input type="text" inputmode="decimal" id="reconAmount" class="big-amount" placeholder="0"></div>
+        <div class="pendbox" id="pendBox"><small>尚未入帳</small><b id="reconOutstanding">$0</b><small id="reconAfter"></small></div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>期初待收款</h2>
-      <p class="settings-hint">如果開始用這個功能之前,就已經有還沒入帳的舊收入,在這裡設定一筆起點金額。設定之後,對帳計算只會看這天(含)以後的每日輸入跟入帳紀錄,這天之前的資料不會被刪除,只是不會出現在對帳的累加結果裡。</p>
-      <div id="openingBalanceDisplay"></div>
-      <div class="recon-field"><label for="openingAmount">金額</label><input type="text" inputmode="decimal" id="openingAmount" placeholder="0"></div>
-      <div class="recon-field"><label for="openingDate">日期</label><input type="date" id="openingDate"></div>
-      <div class="recon-field"><label for="openingNote">備註(選填)</label><input type="text" id="openingNote" placeholder="例如:7月舊帳太亂,重新起算"></div>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button type="button" class="btn" id="openingSaveBtn" style="flex:1">儲存期初待收款</button>
-        <button type="button" class="btn ghost small" id="openingClearBtn" style="display:none;">清除</button>
+      <div class="recon-grid two">
+        <div class="recon-field"><label for="reconDate">日期</label><input type="date" id="reconDate"></div>
+        <div class="recon-field"><label for="reconAccountSelect">入帳到哪個帳戶</label><select id="reconAccountSelect"></select></div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2 id="reconFormTitle">新增銀行入帳</h2>
-      <div class="recon-field"><label for="reconAmount">金額</label><input type="text" inputmode="decimal" id="reconAmount" placeholder="0"></div>
-      <div class="recon-field"><label for="reconDate">日期</label><input type="date" id="reconDate"></div>
-      <div class="recon-field"><label for="reconAccountSelect">入帳到哪個帳戶</label><select id="reconAccountSelect"></select></div>
       <div class="recon-field">
         <label class="split-toggle-label">
           <input type="checkbox" id="reconSplitToggle">
-          這筆入帳裡包含額外收入(不計入對帳)
+          這筆裡面有額外收入(不算對帳)
         </label>
       </div>
       <div id="reconSplitFields" style="display:none;">
-        <div class="recon-field"><label for="reconSplitAmount">額外收入金額</label><input type="text" inputmode="decimal" id="reconSplitAmount" placeholder="0"></div>
+        <div class="recon-field"><label for="reconSplitAmount">其中額外收入多少</label><input type="text" inputmode="decimal" id="reconSplitAmount" placeholder="0"></div>
         <div class="recon-field"><label for="reconSplitName">名稱</label><input type="text" id="reconSplitName" placeholder="例如:過路費補貼" maxlength="20"></div>
         <div class="recon-field"><label for="reconSplitCategory">分類</label><select id="reconSplitCategory"></select></div>
       </div>
@@ -569,10 +654,13 @@
         <button type="button" class="btn" id="reconSaveBtn" style="flex:1">儲存這筆入帳</button>
         <button type="button" class="btn ghost small" id="reconDeleteBtn" style="display:none;">刪除</button>
       </div>
+      <div class="toast" id="reconToast"></div>
+      <p class="settings-hint" id="reconIntro" style="margin:8px 0 0"></p>
+      <p class="settings-hint" id="reconOpeningHint" style="margin:4px 0 0"></p>
     </div>
 
     <div class="card">
-      <h2>入帳紀錄</h2>
+      <h2 id="reconListTitle">入帳紀錄</h2>
       <div id="reconDepositList"><p class="empty">還沒有記錄</p></div>
     </div>
 
@@ -592,7 +680,7 @@
     </div>
 
     <div class="card">
-      <h2>帳戶列表</h2>
+      <h2 class="withbtn"><span>帳戶列表</span><button type="button" class="btn ghost small" id="sortAccountsBtn">編輯排序</button></h2>
       <div id="accountList"><p class="empty">還沒有帳戶,新增第一個吧</p></div>
     </div>
 
@@ -723,6 +811,8 @@
     </div>
   </div>
 
+  <div class="sheet-ov" id="sheetOv" hidden><div class="sheet" id="sheet"></div></div>
+
   <div class="tabbar" id="tabbar">
     <button type="button" class="tab-btn" data-tab="home">主頁</button>
     <button type="button" class="tab-btn" data-tab="today">收入支出</button>
@@ -735,8 +825,9 @@
 (function () {
   var STORAGE_KEY = 'taxiLedgerDays';
   var LABELS_KEY = 'taxiLedgerLabels';
-  var ids = ['cash568','online568','uber','bolt','yoxi','direct','other'];
-  var DEFAULT_LABELS = { cash568:'568 現金', online568:'568 綁定', uber:'Uber', bolt:'Bolt', yoxi:'yoxi', direct:'直客', other:'其他' };
+  var ids = ['cash568','online568','uber','bolt','yoxi','direct','other','yoxicash']; // 順序 = 匯出 JSON 的欄位順序,新欄位只能加在最後
+  var DISPLAY_ORDER = ['uber','yoxi','yoxicash','cash568','online568','bolt','direct','other']; // 只用在畫面排列
+  var DEFAULT_LABELS = { cash568:'568 現金', online568:'568 綁定', uber:'Uber', bolt:'Bolt', yoxi:'yoxi 綁定', direct:'直客', other:'其他', yoxicash:'yoxi 現金' };
   // RENAMABLE_CATEGORY_IDS 是設定面板裡可以改名字的原始6個(給非計程車行業的使用者用);
   // CATEGORY_IDS 是完整分類清單(含Wei從舊記帳App匯入資料時實際在用的分類),下拉選單用這份完整清單,
   // 多出來的分類目前沒有個別改名欄位,避免設定面板塞爆——要改名字可以之後再加
@@ -832,6 +923,7 @@
     } catch (e) { saved = {}; }
     ids.forEach(function (k) {
       var v = saved[k];
+      if (k === 'yoxi' && v === 'yoxi') v = ''; // 舊版預設名稱,改顯示「yoxi 綁定」
       merged[k] = (typeof v === 'string' && v.trim()) ? v.trim() : DEFAULT_LABELS[k];
     });
     return merged;
@@ -852,6 +944,7 @@
     document.getElementById('label-yoxi').textContent = labels.yoxi;
     document.getElementById('label-direct').textContent = labels.direct;
     document.getElementById('label-other').textContent = labels.other;
+    document.getElementById('label-yoxicash').textContent = labels.yoxicash;
   }
 
   function num(id) {
@@ -860,13 +953,13 @@
   }
 
   function dayTotal(d) {
-    return (d.cash568||0) + (d.online568||0) + (d.uber||0) + (d.bolt||0) + (d.yoxi||0) + (d.direct||0) + (d.other||0);
+    return (d.cash568||0) + (d.online568||0) + (d.uber||0) + (d.bolt||0) + (d.yoxi||0) + (d.direct||0) + (d.other||0) + (d.yoxicash||0);
   }
 
   // 跟「今日輸入」頁的「今日預估收入」同一套公式:568綁定套 calcNetOnline568 扣完抽成,其他平台已經是淨額直接加
   function dayEstimatedTotal(d) {
     var cash = d.cash568 || 0, online = d.online568 || 0;
-    return cash + calcNetOnline568(cash, online) + (d.uber||0) + (d.bolt||0) + (d.yoxi||0) + (d.direct||0) + (d.other||0);
+    return cash + calcNetOnline568(cash, online) + (d.uber||0) + (d.bolt||0) + (d.yoxi||0) + (d.direct||0) + (d.other||0) + (d.yoxicash||0);
   }
 
   var addPending = {}; // id -> total before this increment, while in add-mode
@@ -942,7 +1035,7 @@
     document.getElementById('cut568Cash').textContent = '-' + fmt(cutCash);
     document.getElementById('cut568Total').textContent = '-' + fmt(cutOnline + cutCash);
 
-    var otherPlatforms = num('uber') + num('bolt') + num('yoxi') + num('direct') + num('other');
+    var otherPlatforms = num('uber') + num('bolt') + num('yoxi') + num('direct') + num('other') + num('yoxicash');
 
     var total = cash + online + otherPlatforms;
     document.getElementById('todayTotal').textContent = fmt(total);
@@ -960,11 +1053,7 @@
     document.getElementById('totalHoursLabel').textContent =
       (editingDate === todayKey()) ? '今日總工時' : (formatDateLabel(editingDate) + ' 總工時');
 
-    var allDays = loadDays();
-    var wk = getWeekRange(new Date());
-    var mo = getMonthRange(new Date());
-    document.getElementById('weekHours').textContent = sumHoursInRange(allDays, wk.start, wk.end).toFixed(1);
-    document.getElementById('monthHours').textContent = sumHoursInRange(allDays, mo.start, mo.end).toFixed(1);
+    updateIoTimes();
   }
 
   function sumHoursInRange(days, start, end) {
@@ -1037,67 +1126,70 @@
     document.getElementById(id).addEventListener('input', function () { clearSavedFeedback(); updateLiveCalc(); });
   });
 
-  function updatePunchButtonState() {
-    var btn = document.getElementById('punchBtn');
-    var todayEntry = loadDays().find(function (d) { return d.date === todayKey(); });
-    var start = todayEntry ? todayEntry.startTime : '';
-    var end = todayEntry ? todayEntry.endTime : '';
-    btn.classList.remove('punch-active', 'ghost');
-    if (!start) {
-      btn.textContent = '▶ 打卡上班';
-    } else if (!end) {
-      btn.textContent = '■ 打卡下班';
-      btn.classList.add('punch-active');
-    } else {
-      btn.textContent = '🔄 重新打卡';
-      btn.classList.add('ghost');
-    }
+  function getEntry(date) {
+    return loadDays().find(function (d) { return d.date === date; });
   }
 
-  document.getElementById('punchBtn').addEventListener('click', function () {
-    var now = new Date();
-    var nowStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-    var today = todayKey();
+  function patchEntry(date, changes) {
     var days = loadDays();
-    var idx = days.findIndex(function (d) { return d.date === today; });
-    var entry = idx === -1 ? { date: today, savedAt: new Date().toISOString() } : Object.assign({}, days[idx]);
-    if (!entry.startTime) {
-      entry.startTime = nowStr;
-    } else if (!entry.endTime) {
-      entry.endTime = nowStr;
-    } else {
-      entry.startTime = '';
-      entry.endTime = '';
-    }
+    var idx = days.findIndex(function (d) { return d.date === date; });
+    var entry = idx === -1 ? { date: date, savedAt: new Date().toISOString() } : Object.assign({}, days[idx]);
+    Object.assign(entry, changes);
     entry.savedAt = new Date().toISOString();
     if (idx === -1) { days.push(entry); } else { days[idx] = entry; }
     saveDays(days);
+    return entry;
+  }
+
+  function updateIoTimes() {
+    document.getElementById('ioStart').textContent = document.getElementById('startTime').value || '--:--';
+    document.getElementById('ioEnd').textContent = document.getElementById('endTime').value || '--:--';
+  }
+
+  function updatePunchButtonState() {
+    var e = getEntry(todayKey());
+    var start = e ? e.startTime : '', end = e ? e.endTime : '';
+    var done = !!(start && end);
+    var other = editingDate !== todayKey() && !done;
+    document.querySelectorAll('.punchBtn').forEach(function (btn) {
+      btn.textContent = (done ? '✓ 今天已收工' : !start ? '▶ 打卡上班' : '■ 打卡下班') + (other ? '(記到今天)' : '');
+      btn.disabled = done;
+      btn.classList.toggle('punch-active', !!start && !end);
+    });
+  }
+
+  function punch() {
+    var now = new Date();
+    var nowStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var today = todayKey();
+    var e = getEntry(today);
+    if (e && e.startTime && e.endTime) return;
+    var field = (e && e.startTime) ? 'endTime' : 'startTime';
+    var change = {};
+    change[field] = nowStr;
+    var entry = patchEntry(today, change);
     if (editingDate === today) {
-      document.getElementById('startTime').value = entry.startTime;
-      document.getElementById('endTime').value = entry.endTime;
+      document.getElementById('startTime').value = entry.startTime || '';
+      document.getElementById('endTime').value = entry.endTime || '';
       updateLiveCalc();
       updateDeleteBtn();
+      renderCalendar();
+    } else {
+      loadDateIntoForm(today);
     }
-    updatePunchButtonState();
-    renderHomeTodayHours();
+    stripWeek = mondayKey(today);
     renderCalendar();
-    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} }
-  });
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (err) {} }
+  }
+  document.querySelectorAll('.punchBtn').forEach(function (b) { b.addEventListener('click', punch); });
 
   document.getElementById('homeMileage').addEventListener('change', function () {
     var val = parseFloat(this.value);
     if (isNaN(val)) val = 0;
-    var today = todayKey();
-    var days = loadDays();
-    var idx = days.findIndex(function (d) { return d.date === today; });
-    var entry = idx === -1 ? { date: today, savedAt: new Date().toISOString() } : Object.assign({}, days[idx]);
-    entry.mileage = val;
-    entry.savedAt = new Date().toISOString();
-    if (idx === -1) { days.push(entry); } else { days[idx] = entry; }
-    saveDays(days);
-    if (editingDate === today) {
-      document.getElementById('mileage').value = val || '';
-    }
+    patchEntry(editingDate, { mileage: val });
+    document.getElementById('mileage').value = val || '';
+    updateDeleteBtn();
+    renderCalendar();
   });
 
   function formatDateLabel(dateStr) {
@@ -1109,54 +1201,31 @@
   var editingDayOff = false;
   var savedFeedbackActive = false;
 
-  function updateDayOffButtonState() {
-    var todayEntry = loadDays().find(function (d) { return d.date === todayKey(); });
-    var isOff = todayEntry ? !!todayEntry.dayOff : false;
-    var btn = document.getElementById('dayOffToggle');
-    btn.textContent = isOff ? '☀️ 取消休假標記' : '🏖 標記為休假日';
-    btn.classList.toggle('active', isOff);
-  }
-
   document.getElementById('dayOffToggle').addEventListener('click', function () {
-    var today = todayKey();
-    var days = loadDays();
-    var idx = days.findIndex(function (d) { return d.date === today; });
-    var newOff;
-    if (idx === -1) {
-      newOff = true;
-      days.push({ date: today, savedAt: new Date().toISOString(), dayOff: true });
-    } else {
-      newOff = !days[idx].dayOff;
-      days[idx] = Object.assign({}, days[idx], { dayOff: newOff, savedAt: new Date().toISOString() });
-    }
-    saveDays(days);
-    if (editingDate === today) {
-      editingDayOff = newOff;
-      updateDeleteBtn();
-    }
-    updateDayOffButtonState();
+    var e = getEntry(editingDate);
+    var newOff = !(e && e.dayOff);
+    patchEntry(editingDate, { dayOff: newOff });
+    editingDayOff = newOff;
+    updateDeleteBtn();
     renderCalendar();
-    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} }
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (err) {} }
   });
-  var calViewDate = new Date();
-  calViewDate.setDate(1);
+
+  function weekdayOf(key) { return '日一二三四五六'.charAt(parseKey(key).getDay()); }
+  function parseKey(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(key, n) { var d = parseKey(key); d.setDate(d.getDate() + n); return formatDateStr(d); }
+  function mondayKey(key) { return formatDateStr(getWeekRange(parseKey(key)).start); }
+  function dayLabel(key) { var d = parseKey(key); return (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + weekdayOf(key); }
+  function relLabel(key) { return key === todayKey() ? '今天' : key === addDays(todayKey(), -1) ? '昨天' : key === addDays(todayKey(), 1) ? '明天' : ''; }
 
   function updateEditBanner() {
-    var banner = document.getElementById('editBanner');
     var isToday = editingDate === todayKey();
-    banner.style.display = isToday ? 'none' : 'flex';
+    document.getElementById('editBanner').style.display = isToday ? 'none' : 'flex';
     if (!isToday) {
       document.getElementById('editingDateLabel').textContent = '正在編輯 ' + formatDateLabel(editingDate);
     }
     document.getElementById('saveBtn').setAttribute('aria-label', isToday ? '儲存今天' : ('儲存 ' + formatDateLabel(editingDate)));
-
-    var dateLabel = document.getElementById('todayDateLabel');
-    dateLabel.style.display = isToday ? 'block' : 'none';
-    if (isToday) {
-      var d = new Date();
-      var weekday = ['日','一','二','三','四','五','六'][d.getDay()];
-      dateLabel.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + weekday;
-    }
+    document.getElementById('ioDateBtn').textContent = dayLabel(editingDate) + (relLabel(editingDate) ? ' ' + relLabel(editingDate) : '') + ' ▾';
   }
 
   function updateDeleteBtn() {
@@ -1191,9 +1260,8 @@
   });
 
   document.getElementById('editingDateLabel').addEventListener('click', function () {
+    stripWeek = mondayKey(editingDate);
     switchTab('home');
-    var calCard = document.getElementById('calendarCard');
-    if (calCard) calCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   document.getElementById('deleteDayBtn').addEventListener('click', function () {
@@ -1203,102 +1271,336 @@
     loadDateIntoForm(editingDate);
   });
 
+  var stripWeek = mondayKey(todayKey()); // 日期列目前顯示的那一週(星期一)
+  var homeCalOpen = false;
+  var calMonth = todayKey().slice(0, 7);
+  var weekBusy = false;
+  var dragEndedAt = 0;
+
+  function recordMaps() {
+    var rec = {}, off = {};
+    loadDays().forEach(function (d) { rec[d.date] = true; if (d.dayOff) off[d.date] = true; });
+    return { rec: rec, off: off };
+  }
+
+  // 資料有變就呼叫:更新天數、主頁、打卡按鈕
   function renderCalendar() {
-    var year = calViewDate.getFullYear(), month = calViewDate.getMonth();
-    document.getElementById('calMonthLabel').textContent = year + ' 年 ' + (month + 1) + ' 月';
-    document.getElementById('calJumpDate').value = year + '-' + pad2(month + 1) + '-01';
+    document.getElementById('dayCount').textContent = loadDays().length;
+    updatePunchButtonState();
+    renderHome();
+  }
 
+  function monthGridHTML() {
+    var maps = recordMaps();
+    var y = +calMonth.slice(0, 4), m = +calMonth.slice(5, 7);
+    var off = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+    var g = '一二三四五六日'.split('').map(function (w) { return '<div class="w">' + w + '</div>'; }).join('') + new Array(off + 1).join('<div></div>');
+    for (var i = 1; i <= n; i++) {
+      var k = calMonth + '-' + pad2(i);
+      var cls = 'd' + (k === editingDate ? ' on' : '') + (k === todayKey() ? ' today' : '') + (maps.rec[k] ? ' has' : '') + (maps.off[k] ? ' rest' : '');
+      g += '<button type="button" class="' + cls + '" data-d="' + k + '">' + i + '</button>';
+    }
+    return '<div class="mcal"><div class="nav"><button type="button" class="wbtn" data-m="-1" aria-label="上個月">‹</button><b>' + y + '年' + m + '月</b><button type="button" class="wbtn" data-m="1" aria-label="下個月">›</button></div><div class="g">' + g + '</div></div>';
+  }
+
+  function shiftCalMonth(n) {
+    var d = new Date(+calMonth.slice(0, 4), +calMonth.slice(5, 7) - 1 + n, 1);
+    calMonth = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  }
+
+  function renderStrip() {
+    var maps = recordMaps(), html = '';
+    [-7, 0, 7].forEach(function (off) {
+      var w = addDays(stripWeek, off);
+      html += '<div class="wkp">';
+      for (var i = 0; i < 7; i++) {
+        var k = addDays(w, i), d = parseKey(k);
+        var cls = 'day' + (k === editingDate ? ' on' : '') + (k === todayKey() ? ' today' : '') + (maps.rec[k] ? ' has' : '') + (maps.off[k] ? ' rest' : '') + (k > todayKey() ? ' fut' : '');
+        html += '<button type="button" class="' + cls + '" data-d="' + k + '" aria-label="' + dayLabel(k) + '"><small>' + (d.getDate() === 1 ? (d.getMonth() + 1) + '月' : weekdayOf(k)) + '</small><b>' + d.getDate() + '</b><i></i></button>';
+      }
+      html += '</div>';
+    });
+    var track = document.getElementById('track');
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(-33.3333%)';
+    track.innerHTML = html;
+    var mid = parseKey(addDays(stripWeek, 3));
+    var shown = homeCalOpen ? parseKey(editingDate) : mid;
+    document.getElementById('monthText').textContent = shown.getFullYear() + '年' + (shown.getMonth() + 1) + '月';
+    document.getElementById('monthBtn').classList.toggle('open', homeCalOpen);
+    document.getElementById('homeCal').innerHTML = homeCalOpen ? monthGridHTML() : '';
+  }
+
+  function listRow(label, value, cls) {
+    var row = document.createElement('div');
+    row.className = 'lrow';
+    var a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = label;
+    b.textContent = value;
+    if (cls) b.className = cls;
+    row.appendChild(a); row.appendChild(b);
+    return row;
+  }
+
+  function renderHome() {
+    renderStrip();
+    var today = todayKey(), date = editingDate;
     var days = loadDays();
-    document.getElementById('dayCount').textContent = days.length;
-    var recordSet = {};
-    var dayOffSet = {};
-    days.forEach(function (d) {
-      recordSet[d.date] = true;
-      if (d.dayOff) dayOffSet[d.date] = true;
-    });
+    var entry = days.find(function (d) { return d.date === date; });
+    var e = entry || {};
+    var title = document.getElementById('dayTitle');
+    title.textContent = dayLabel(date);
+    var rel = document.createElement('span');
+    rel.textContent = relLabel(date);
+    title.appendChild(rel);
+    document.getElementById('yesterdayBtn').classList.toggle('on', date === addDays(today, -1));
+    document.getElementById('todayBtn').classList.toggle('on', date === today);
 
-    var jsDay = new Date(year, month, 1).getDay();
-    var startWeekday = (jsDay === 0) ? 6 : jsDay - 1;
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-    var todayStr = todayKey();
+    var off = document.getElementById('dayOffToggle');
+    off.textContent = e.dayOff ? '取消休假日' : date > today ? '先標記休假日' : '標記為休假日';
+    off.classList.toggle('active', !!e.dayOff);
 
-    var grid = document.getElementById('calGrid');
-    grid.innerHTML = '';
-    ['一','二','三','四','五','六','日'].forEach(function (w) {
-      var el = document.createElement('div');
-      el.className = 'cal-head';
-      el.textContent = w;
-      grid.appendChild(el);
-    });
-    var prevMonthLastDate = new Date(year, month, 0);
-    var prevMonthDays = prevMonthLastDate.getDate();
-    var prevYear = prevMonthLastDate.getFullYear();
-    var prevMonthIndex = prevMonthLastDate.getMonth();
-    for (var i = 0; i < startWeekday; i++) {
-      var prevDay = prevMonthDays - startWeekday + 1 + i;
-      var prevDateStr = prevYear + '-' + pad2(prevMonthIndex + 1) + '-' + pad2(prevDay);
-      var prevCell = document.createElement('div');
-      var prevCls = 'cal-cell adjacent-month';
-      if (prevDateStr === todayStr) prevCls += ' today';
-      if (prevDateStr === editingDate) prevCls += ' selected';
-      if (recordSet[prevDateStr]) prevCls += ' has-record';
-      if (dayOffSet[prevDateStr]) prevCls += ' day-off';
-      prevCell.className = prevCls;
-      prevCell.textContent = prevDay;
-      prevCell.setAttribute('data-date', prevDateStr);
-      grid.appendChild(prevCell);
-    }
-    for (var day = 1; day <= daysInMonth; day++) {
-      var dateStr = year + '-' + pad2(month + 1) + '-' + pad2(day);
-      var cell = document.createElement('div');
-      var cls = 'cal-cell';
-      if (dateStr === todayStr) cls += ' today';
-      if (dateStr === editingDate) cls += ' selected';
-      if (recordSet[dateStr]) cls += ' has-record';
-      if (dayOffSet[dateStr]) cls += ' day-off';
-      cell.className = cls;
-      cell.textContent = day;
-      cell.setAttribute('data-date', dateStr);
-      grid.appendChild(cell);
-    }
+    var expenses = loadExpenses().filter(function (x) { return x.date === date; });
+    var hasData = !!(dayTotal(e) || e.startTime || e.endTime || e.mileage || expenses.length);
+    var notice = '';
+    if (!hasData && e.dayOff) notice = '這天是休假日';
+    else if (!hasData && date > today) notice = '這天還沒到,可以先標記休假日或之後再記。';
+    document.getElementById('homeNotice').style.display = notice ? 'block' : 'none';
+    document.getElementById('homeNoticeText').textContent = notice;
+    document.getElementById('homeDayBody').style.display = notice ? 'none' : 'block';
+
+    document.getElementById('homeStart').textContent = e.startTime || '--:--';
+    document.getElementById('homeEnd').textContent = e.endTime || '--:--';
+    document.getElementById('homeHours').textContent = calcHours(e.startTime, e.endTime).toFixed(1);
+    var wk = getWeekRange(parseKey(date)), mo = getMonthRange(parseKey(date));
+    document.getElementById('weekHours').textContent = sumHoursInRange(days, wk.start, wk.end).toFixed(1);
+    document.getElementById('monthHours').textContent = sumHoursInRange(days, mo.start, mo.end).toFixed(1);
+    var km = document.getElementById('homeMileage');
+    if (document.activeElement !== km) km.value = e.mileage || '';
+
+    var est = dayEstimatedTotal(e), total = dayTotal(e);
+    var spent = expenses.reduce(function (sum, x) { return sum + (x.amount || 0); }, 0);
+    document.getElementById('homeIncome').textContent = fmt(est);
+    document.getElementById('homeExpense').textContent = fmt(spent);
+    var labels = loadLabels();
+    var box = document.getElementById('homeIncomeRows');
+    box.innerHTML = '';
+    DISPLAY_ORDER.forEach(function (id) { if (e[id]) box.appendChild(listRow(labels[id], fmt(e[id]))); });
+    if (total !== est) box.appendChild(listRow('568 抽成 15%', fmt(est - total), 'neg-amt'));
+    if (!box.firstChild) box.innerHTML = '<p class="empty">這天還沒有收入紀錄</p>';
+
+    var exBox = document.getElementById('homeExpenseRows');
+    exBox.innerHTML = '';
+    expenses.forEach(function (x) { exBox.appendChild(listRow(x.name || '支出', fmt(-(x.amount || 0)), 'neg-amt')); });
+    document.getElementById('homeExpenseCard').style.display = expenses.length ? 'block' : 'none';
   }
 
-  function bindSubtabGroup(groupId, incomeId, expenseId) {
-    document.getElementById(groupId).addEventListener('click', function (e) {
-      var btn = e.target.closest('.seg-btn');
-      if (!btn) return;
-      document.querySelectorAll('#' + groupId + ' .seg-btn').forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      var showExpense = btn.getAttribute('data-subtab') === 'expense';
-      document.getElementById(incomeId).style.display = showExpense ? 'none' : 'block';
-      document.getElementById(expenseId).style.display = showExpense ? 'block' : 'none';
-    });
+  // 選某一天:主頁跟收入支出共用同一天;moveStrip=false 時日期列不移動
+  function selectDate(date, moveStrip) {
+    if (date !== editingDate) loadDateIntoForm(date);
+    if (moveStrip) stripWeek = mondayKey(date);
+    calMonth = date.slice(0, 7);
+    statsRefDate = parseKey(date);
+    renderCalendar();
+    renderStats();
   }
 
-  bindSubtabGroup('homeTodayTabGroup', 'homeTodayIncomeBlock', 'homeTodayExpenseBlock');
+  function goWeek(n) {
+    var track = document.getElementById('track'), strip = document.getElementById('strip');
+    var done = function () { weekBusy = false; stripWeek = addDays(stripWeek, 7 * n); homeCalOpen = false; renderStrip(); };
+    if (weekBusy) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { done(); return; }
+    weekBusy = true;
+    track.style.transition = 'transform .5s cubic-bezier(.2,1.75,.4,1)';
+    track.style.transform = 'translateX(calc(-33.3333% + ' + (-n * strip.clientWidth) + 'px))';
+    var ran = false;
+    var fin = function () { if (ran) return; ran = true; track.removeEventListener('transitionend', fin); done(); };
+    track.addEventListener('transitionend', fin);
+    setTimeout(fin, 560);
+  }
 
-  document.getElementById('calGrid').addEventListener('click', function (e) {
-    var cell = e.target.closest('.cal-cell:not(.empty)');
-    if (!cell) return;
-    loadDateIntoForm(cell.getAttribute('data-date'));
-    switchTab('today');
+  (function bindStrip() {
+    var strip = document.getElementById('strip'), track = document.getElementById('track');
+    var x0 = null, y0 = 0, dx = 0, drag = false, t0 = 0;
+    function set(x, anim) {
+      track.style.transition = anim ? 'transform .5s cubic-bezier(.2,1.9,.4,1)' : 'none';
+      track.style.transform = 'translateX(calc(-33.3333% + ' + x + 'px))';
+    }
+    strip.addEventListener('pointerdown', function (e) { if (weekBusy) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; t0 = Date.now(); });
+    strip.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      var mx = e.clientX - x0, my = e.clientY - y0;
+      if (!drag && Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) { drag = true; try { strip.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (drag) { dx = mx; set(dx, false); }
+    });
+    function end() {
+      if (x0 === null) return;
+      x0 = null;
+      if (!drag) return;
+      dragEndedAt = Date.now();
+      var w = strip.clientWidth, fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > .5;
+      if (Math.abs(dx) > w * .22 || (fast && Math.abs(dx) > 30)) goWeek(dx < 0 ? 1 : -1);
+      else set(0, true);
+    }
+    strip.addEventListener('pointerup', end);
+    strip.addEventListener('pointercancel', end);
+    strip.addEventListener('click', function (e) {
+      var b = e.target.closest('.day');
+      if (!b || Date.now() - dragEndedAt < 500) return;
+      homeCalOpen = false;
+      selectDate(b.getAttribute('data-d'), false);
+    });
+  })();
+
+  document.getElementById('wkPrevBtn').addEventListener('click', function () { goWeek(-1); });
+  document.getElementById('wkNextBtn').addEventListener('click', function () { goWeek(1); });
+  document.getElementById('yesterdayBtn').addEventListener('click', function () { homeCalOpen = false; selectDate(addDays(todayKey(), -1), true); });
+  document.getElementById('todayBtn').addEventListener('click', function () { homeCalOpen = false; selectDate(todayKey(), true); });
+  document.getElementById('monthBtn').addEventListener('click', function () {
+    homeCalOpen = !homeCalOpen;
+    if (homeCalOpen) calMonth = editingDate.slice(0, 7);
+    renderStrip();
+  });
+  document.getElementById('homeCal').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-m')) { shiftCalMonth(+b.getAttribute('data-m')); renderStrip(); return; }
+    homeCalOpen = false;
+    selectDate(b.getAttribute('data-d'), true);
+  });
+  document.getElementById('editDayBtn').addEventListener('click', function () { switchTab('today'); });
+  document.getElementById('ioPrevBtn').addEventListener('click', function () { selectDate(addDays(editingDate, -1), true); });
+  document.getElementById('ioNextBtn').addEventListener('click', function () { selectDate(addDays(editingDate, 1), true); });
+
+  // ---- 底部彈出面板:月曆、時間滾輪 ----
+  var sheetOv = document.getElementById('sheetOv'), sheetEl = document.getElementById('sheet');
+  var sheetKind = null, wheelField = null, wheelMoved = false, wheelArmed = false, wheelTimer = null, armTimer = null;
+
+  function closeSheet() {
+    if (sheetKind === 'time') flushWheel();
+    sheetKind = null;
+    sheetOv.hidden = true;
+    sheetEl.innerHTML = '';
+  }
+
+  function renderCalSheet() {
+    sheetEl.innerHTML = '<div class="shead"><h3>選日期</h3><button type="button" class="btn ghost small" data-close="1">關閉</button></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="chipbtn" data-d="' + addDays(todayKey(), -1) + '">昨天</button><button type="button" class="chipbtn" data-d="' + todayKey() + '">今天</button></div>' + monthGridHTML();
+  }
+
+  document.getElementById('ioDateBtn').addEventListener('click', function () {
+    calMonth = editingDate.slice(0, 7);
+    sheetKind = 'cal';
+    renderCalSheet();
+    sheetOv.hidden = false;
   });
 
-  document.getElementById('calPrevBtn').addEventListener('click', function () {
-    calViewDate.setMonth(calViewDate.getMonth() - 1);
+  function wheelValue() {
+    return ['wh', 'wm'].map(function (id) {
+      var c = document.getElementById(id);
+      return pad2(Math.max(0, Math.min(c.children.length - 1, Math.round(c.scrollTop / 44))));
+    }).join(':');
+  }
+
+  function wheelNote() {
+    var v = document.getElementById(wheelField).value;
+    document.getElementById('wnow').textContent = v ? '目前記錄 ' + v : '目前是空的,滾到時間就會存';
+  }
+
+  function saveTime(value) {
+    var existing = getEntry(editingDate);
+    if (!value && !existing) return;
+    var change = {};
+    change[wheelField] = value;
+    patchEntry(editingDate, change);
+    document.getElementById(wheelField).value = value;
+    clearSavedFeedback();
+    updateLiveCalc();
+    updateDeleteBtn();
     renderCalendar();
+    renderStats();
+    wheelNote();
+  }
+
+  function flushWheel() {
+    clearTimeout(wheelTimer);
+    if (wheelMoved) saveTime(wheelValue());
+    wheelMoved = false;
+  }
+
+  function positionWheel(h, m) {
+    wheelArmed = false;
+    clearTimeout(armTimer);
+    [['wh', h], ['wm', m]].forEach(function (pair) {
+      var c = document.getElementById(pair[0]);
+      c.scrollTop = pair[1] * 44;
+      markWheel(c, pair[1]);
+    });
+    armTimer = setTimeout(function () { wheelArmed = true; }, 250);
+  }
+
+  function markWheel(col, index) {
+    for (var i = 0; i < col.children.length; i++) col.children[i].classList.toggle('on', i === index);
+  }
+
+  function openWheel(field) {
+    wheelField = field;
+    wheelMoved = false;
+    sheetKind = 'time';
+    var column = function (n, id) {
+      var h = '<div class="wcol" id="' + id + '">';
+      for (var i = 0; i < n; i++) h += '<div class="wit" data-v="' + i + '">' + pad2(i) + '</div>';
+      return h + '</div>';
+    };
+    sheetEl.innerHTML = '<p class="settings-hint" style="text-align:center;margin:0">' + dayLabel(editingDate) + ' ' + relLabel(editingDate) + '</p>' +
+      '<h3 style="text-align:center;margin:2px 0 0">' + (field === 'startTime' ? '上班' : '下班') + '時間</h3>' +
+      '<p id="wnow" class="settings-hint" style="text-align:center;margin:2px 0 8px"></p>' +
+      '<div class="wheel"><div class="wsel"></div>' + column(24, 'wh') + '<div class="wcolon">:</div>' + column(60, 'wm') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><button type="button" class="btn ghost small" data-reset="1" style="color:var(--expense);min-width:96px;min-height:52px;font-size:17px">重置</button><button type="button" class="tok" data-close="1" aria-label="完成">✓</button></div>';
+    sheetOv.hidden = false;
+    ['wh', 'wm'].forEach(function (id) {
+      var c = document.getElementById(id);
+      c.addEventListener('scroll', function () {
+        markWheel(c, Math.round(c.scrollTop / 44));
+        if (!wheelArmed) return;
+        wheelMoved = true;
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(flushWheel, 180);
+      });
+      c.addEventListener('click', function (e) {
+        var it = e.target.closest('.wit');
+        if (!it) return;
+        wheelArmed = true;
+        wheelMoved = true;
+        c.scrollTo({ top: +it.getAttribute('data-v') * 44, behavior: 'smooth' });
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(flushWheel, 500);
+      });
+    });
+    var now = new Date();
+    var cur = document.getElementById(field).value || (pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
+    positionWheel(+cur.split(':')[0], +cur.split(':')[1]);
+    wheelNote();
+  }
+
+  document.querySelectorAll('[data-time]').forEach(function (b) {
+    b.addEventListener('click', function () { openWheel(b.getAttribute('data-time')); });
   });
-  document.getElementById('calNextBtn').addEventListener('click', function () {
-    calViewDate.setMonth(calViewDate.getMonth() + 1);
-    renderCalendar();
-  });
-  document.getElementById('calJumpDate').addEventListener('change', function () {
-    var v = this.value;
-    if (!v) return;
-    var parts = v.split('-');
-    calViewDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
-    loadDateIntoForm(v);
-    switchTab('today');
+
+  sheetOv.addEventListener('click', function (e) {
+    if (e.target === sheetOv) { closeSheet(); return; }
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-close')) { closeSheet(); return; }
+    if (b.hasAttribute('data-reset')) {
+      clearTimeout(wheelTimer);
+      wheelMoved = false;
+      positionWheel(0, 0);
+      saveTime('');
+      return;
+    }
+    if (b.hasAttribute('data-m')) { shiftCalMonth(+b.getAttribute('data-m')); renderCalSheet(); return; }
+    if (b.hasAttribute('data-d')) { var d = b.getAttribute('data-d'); closeSheet(); selectDate(d, true); }
   });
 
   var settingsPanel = document.getElementById('settingsPanel');
@@ -1307,8 +1609,28 @@
     ids.forEach(function (k) { document.getElementById('set-' + k).value = current[k]; });
     var currentCat = loadCategoryLabels();
     RENAMABLE_CATEGORY_IDS.forEach(function (k) { document.getElementById('set-cat-' + k).value = currentCat[k]; });
+    showSettingsPage(false);
     settingsPanel.style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    settingsPanel.scrollTop = 0;
+  });
+  function showSettingsPage(opening) {
+    document.getElementById('settingsMain').style.display = opening ? 'none' : 'block';
+    document.getElementById('settingsOpening').style.display = opening ? 'block' : 'none';
+    settingsPanel.scrollTop = 0;
+  }
+  function closeSettings() {
+    settingsPanel.style.display = 'none';
+    if (currentTab === 'recon') renderRecon();
+    if (currentTab === 'today') renderReconStatusCard();
+  }
+  document.getElementById('settingsCloseBtn').addEventListener('click', closeSettings);
+  document.getElementById('openingCloseBtn').addEventListener('click', closeSettings);
+  document.getElementById('openingBackBtn').addEventListener('click', function () { showSettingsPage(false); });
+  document.getElementById('openingOpenBtn').addEventListener('click', function () {
+    openingPlatform = selectedReconPlatform;
+    document.getElementById('openingMsg').textContent = '';
+    renderOpeningBalance();
+    showSettingsPage(true);
   });
   document.getElementById('settingsCancelBtn').addEventListener('click', function () {
     settingsPanel.style.display = 'none';
@@ -1321,7 +1643,8 @@
     });
     saveLabels(updated);
     applyLabels();
-    settingsPanel.style.display = 'none';
+    renderCalendar();
+    closeSettings();
   });
   document.getElementById('catSettingsCancelBtn').addEventListener('click', function () {
     settingsPanel.style.display = 'none';
@@ -1356,6 +1679,7 @@
     upsertAutoDeposit('cash568', entry.cash568, entry.date);
     upsertAutoDeposit('direct', entry.direct, entry.date);
     upsertAutoDeposit('other', entry.other, entry.date);
+    upsertAutoDeposit('yoxicash', entry.yoxicash, entry.date);
     updateDeleteBtn();
     renderCalendar();
     renderTodayPlatformDist();
@@ -1382,11 +1706,6 @@
     if (tab === 'home') {
       renderCalendar();
       renderStats();
-      renderHomeDateLabel();
-      renderHomeTodaySummary();
-      renderHomeTodayHours();
-      updateDayOffButtonState();
-      updatePunchButtonState();
     }
     if (tab === 'today') { populateReconStatusPlatformSelect(); renderReconStatusCard(); renderCash568LifetimeTotal(); }
     if (tab === 'recon') { resetReconForm(); renderRecon(); }
@@ -1509,7 +1828,7 @@
       container.innerHTML = '<p class="empty">這段期間還沒有收入紀錄</p>';
       return;
     }
-    ids.forEach(function (id) {
+    DISPLAY_ORDER.forEach(function (id) {
       if (sums[id] <= 0) return;
       var pct = Math.round((sums[id] / total) * 100);
       var row = document.createElement('div');
@@ -1541,7 +1860,7 @@
       if (d.date < startStr || d.date > endStr) return;
       sums.cash568 += d.cash568 || 0;
       sums.online568 += calcNetOnline568(d.cash568 || 0, d.online568 || 0);
-      ['uber', 'bolt', 'yoxi', 'direct', 'other'].forEach(function (id) { sums[id] += d[id] || 0; });
+      ['uber', 'bolt', 'yoxi', 'direct', 'other', 'yoxicash'].forEach(function (id) { sums[id] += d[id] || 0; });
     });
     var total = ids.reduce(function (s, id) { return s + sums[id]; }, 0);
     document.getElementById('homePlatformDistTotal').textContent = fmt(total);
@@ -1551,7 +1870,7 @@
       container.innerHTML = '<p class="empty">這段期間還沒有收入紀錄</p>';
       return;
     }
-    ids.forEach(function (id) {
+    DISPLAY_ORDER.forEach(function (id) {
       if (sums[id] <= 0) return;
       var pct = Math.round((sums[id] / total) * 100);
       var row = document.createElement('div');
@@ -1570,30 +1889,6 @@
     document.getElementById('platformDistLabel').textContent =
       (editingDate === todayKey() ? '今天' : formatDateLabel(editingDate)) + ' 各平台佔比';
     renderPlatformDist(loadDays(), range);
-  }
-
-  function renderHomeDateLabel() {
-    var d = new Date();
-    var weekday = ['日','一','二','三','四','五','六'][d.getDay()];
-    document.getElementById('homeDateLabel').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + weekday;
-  }
-
-  function renderHomeTodaySummary() {
-    var todayEntry = loadDays().find(function (d) { return d.date === todayKey(); });
-    document.getElementById('homeTodayIncome').textContent = fmt(todayEntry ? dayEstimatedTotal(todayEntry) : 0);
-    var todayExpenseSum = loadExpenses()
-      .filter(function (e) { return e.date === todayKey(); })
-      .reduce(function (s, e) { return s + (e.amount || 0); }, 0);
-    document.getElementById('homeTodayExpense').textContent = fmt(todayExpenseSum);
-  }
-
-  function renderHomeTodayHours() {
-    var todayEntry = loadDays().find(function (d) { return d.date === todayKey(); });
-    document.getElementById('homeTodayStart').textContent = (todayEntry && todayEntry.startTime) ? todayEntry.startTime : '--:--';
-    document.getElementById('homeTodayEnd').textContent = (todayEntry && todayEntry.endTime) ? todayEntry.endTime : '--:--';
-    var hours = todayEntry ? calcHours(todayEntry.startTime, todayEntry.endTime) : 0;
-    document.getElementById('homeTodayHours').textContent = hours.toFixed(1);
-    document.getElementById('homeMileage').value = (todayEntry && todayEntry.mileage) ? todayEntry.mileage : '';
   }
 
   function renderCash568LifetimeTotal() {
@@ -1734,12 +2029,14 @@
   });
 
   // ---- 對帳(逐日累加,不配對;568/Uber/Bolt/yoxi/直客都可以選) ----
-  var RECON_PLATFORMS = ['568', 'cash568', 'uber', 'bolt', 'yoxi', 'direct', 'other'];
+  var RECON_PLATFORMS = ['uber', 'yoxi', 'yoxicash', '568', 'cash568', 'bolt', 'direct', 'other'];
   var RECON_KEY = 'taxiLedgerBankDeposits';
   var RECON_KEY_LEGACY_568 = 'taxiLedgerBankDeposits568'; // 舊版只有568時的key,讀一次做遷移用
   var OPENING_KEY = 'taxiLedgerOpeningBalance';
   var editingDepositId = null;
   var selectedReconPlatform = '568';
+  var openingPlatform = '568';
+  var AUTO_DEPOSIT_PLATFORMS = ['cash568', 'direct', 'other', 'yoxicash'];
 
   function reconPlatformLabel(platform) {
     if (platform === '568') return '568';
@@ -1810,16 +2107,17 @@
     saveOpeningBalances(loadOpeningBalances().filter(function (o) { return o.platform !== platform; }));
   }
 
-  function populateReconPlatformSelect() {
-    var sel = document.getElementById('reconPlatformSelect');
-    sel.innerHTML = '';
+  function renderFleetRow(rowId, selected, onPick) {
+    var row = document.getElementById(rowId);
+    row.innerHTML = '';
     RECON_PLATFORMS.forEach(function (p) {
-      var opt = document.createElement('option');
-      opt.value = p;
-      opt.textContent = reconPlatformLabel(p);
-      sel.appendChild(opt);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chipbtn' + (p === selected ? ' on' : '');
+      b.textContent = reconPlatformLabel(p);
+      b.addEventListener('click', function () { onPick(p); });
+      row.appendChild(b);
     });
-    sel.value = selectedReconPlatform;
   }
 
   function populateReconAccountSelect(selectedAccountId) {
@@ -1842,7 +2140,8 @@
     editingDepositId = null;
     document.getElementById('reconAmount').value = '';
     document.getElementById('reconDate').value = todayKey();
-    document.getElementById('reconFormTitle').textContent = '新增銀行入帳';
+    document.getElementById('reconFormTitle').style.display = 'none';
+    document.getElementById('reconAfter').textContent = '';
     document.getElementById('reconSaveBtn').textContent = '儲存這筆入帳';
     document.getElementById('reconDeleteBtn').style.display = 'none';
     document.getElementById('reconSplitToggle').checked = false;
@@ -1858,6 +2157,9 @@
     document.getElementById('reconAmount').value = dep.amount;
     document.getElementById('reconDate').value = dep.date;
     document.getElementById('reconFormTitle').textContent = '編輯這筆入帳';
+    document.getElementById('reconFormTitle').style.display = 'block';
+    document.getElementById('reconToast').textContent = '';
+    document.getElementById('reconAfter').textContent = '';
     document.getElementById('reconSaveBtn').textContent = '更新這筆入帳';
     document.getElementById('reconDeleteBtn').style.display = 'block';
     document.getElementById('reconSplitToggle').checked = false;
@@ -1877,10 +2179,23 @@
     if (this.checked) populateIncomeCategorySelect('', 'reconSplitCategory');
   });
 
-  document.getElementById('reconPlatformSelect').addEventListener('change', function () {
-    selectedReconPlatform = this.value;
-    resetReconForm();
-    renderRecon();
+  function currentOutstanding(platform) {
+    var rows = buildReconRows(platform);
+    return rows.length ? rows[rows.length - 1].cumulative : 0;
+  }
+
+  function updateReconPreview() {
+    var el = document.getElementById('reconAfter');
+    var amount = parseFloat(document.getElementById('reconAmount').value);
+    if (editingDepositId || isNaN(amount)) { el.textContent = ''; return; }
+    var split = document.getElementById('reconSplitToggle').checked ? parseFloat(document.getElementById('reconSplitAmount').value) || 0 : 0;
+    var ob = getOpeningBalance(selectedReconPlatform);
+    if (ob && document.getElementById('reconDate').value < ob.date) { el.textContent = '早於期初日,不算進去'; return; }
+    el.textContent = '存了變 ' + fmt(currentOutstanding(selectedReconPlatform) - (amount - split));
+  }
+  ['reconAmount', 'reconSplitAmount', 'reconDate', 'reconSplitToggle'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', updateReconPreview);
+    document.getElementById(id).addEventListener('change', updateReconPreview);
   });
 
   document.getElementById('reconSaveBtn').addEventListener('click', function () {
@@ -1892,6 +2207,8 @@
     var shouldSplit = !editingDepositId && splitToggle.checked && !isNaN(splitAmount);
     if (isNaN(amount) || !date) { alert('請輸入金額跟日期'); return; }
     var deposits = loadDeposits();
+    var before = currentOutstanding(selectedReconPlatform);
+    var wasEditing = !!editingDepositId;
     if (editingDepositId) {
       deposits = deposits.map(function (d) {
         return d.id === editingDepositId ? { id: d.id, amount: amount, date: date, platform: d.platform, accountId: accountId, createdAt: d.createdAt || new Date().toISOString() } : d;
@@ -1908,6 +2225,12 @@
     resetReconForm();
     renderRecon();
     if (shouldSplit) renderIncomeList();
+    var name = reconPlatformLabel(selectedReconPlatform);
+    document.getElementById('reconToast').textContent = (wasEditing ? '已更新 ' : '已存 ') + fmt(amount) +
+      (shouldSplit ? '(其中額外收入 ' + fmt(splitAmount) + ' 不算)' : '') + '。' + name + ' 尚未入帳 ' + fmt(before) + ' → ' + fmt(currentOutstanding(selectedReconPlatform));
+    var box = document.getElementById('pendBox');
+    box.classList.add('flash');
+    setTimeout(function () { box.classList.remove('flash'); }, 900);
   });
 
   document.getElementById('reconDeleteBtn').addEventListener('click', function () {
@@ -1924,14 +2247,16 @@
     var date = document.getElementById('openingDate').value;
     var note = document.getElementById('openingNote').value.trim();
     if (!date) { alert('請選擇日期'); return; }
-    setOpeningBalance(selectedReconPlatform, date, amount, note);
-    renderRecon();
+    setOpeningBalance(openingPlatform, date, amount, note);
+    renderOpeningBalance();
+    document.getElementById('openingMsg').textContent = reconPlatformLabel(openingPlatform) + ' 期初待收款已更新';
   });
 
   document.getElementById('openingClearBtn').addEventListener('click', function () {
     if (!confirm('清除目前平台的期初待收款?')) return;
-    clearOpeningBalance(selectedReconPlatform);
-    renderRecon();
+    clearOpeningBalance(openingPlatform);
+    renderOpeningBalance();
+    document.getElementById('openingMsg').textContent = reconPlatformLabel(openingPlatform) + ' 期初待收款已清除';
   });
 
   function buildEstimatesForPlatform(platform) {
@@ -1991,7 +2316,12 @@
   }
 
   function renderOpeningBalance() {
-    var ob = getOpeningBalance(selectedReconPlatform);
+    renderFleetRow('openingFleetRow', openingPlatform, function (p) {
+      openingPlatform = p;
+      document.getElementById('openingMsg').textContent = '';
+      renderOpeningBalance();
+    });
+    var ob = getOpeningBalance(openingPlatform);
     var display = document.getElementById('openingBalanceDisplay');
     var amountInput = document.getElementById('openingAmount');
     var dateInput = document.getElementById('openingDate');
@@ -1999,15 +2329,15 @@
     var clearBtn = document.getElementById('openingClearBtn');
     var saveBtn = document.getElementById('openingSaveBtn');
     if (!ob) {
-      display.innerHTML = '<p class="empty">目前沒有設定期初待收款</p>';
+      display.textContent = '目前沒有設定';
       amountInput.value = '';
-      dateInput.value = '';
+      dateInput.value = todayKey();
       noteInput.value = '';
       clearBtn.style.display = 'none';
       saveBtn.textContent = '儲存期初待收款';
       return;
     }
-    display.innerHTML = '<p>目前設定:' + ob.date.replace(/-/g, '/') + ' 起,' + fmt(ob.amount) + (ob.note ? '(' + ob.note + ')' : '') + '</p><p class="settings-hint">這天之前的每日輸入跟入帳紀錄,對帳計算會忽略(不會刪除,只是不列入這裡的累加)。</p>';
+    display.textContent = '目前設定:' + ob.date.replace(/-/g, '/') + ' 起,' + fmt(ob.amount) + (ob.note ? '(' + ob.note + ')' : '');
     amountInput.value = ob.amount;
     dateInput.value = ob.date;
     noteInput.value = ob.note;
@@ -2025,6 +2355,20 @@
       var row = document.createElement('div');
       row.className = 'recent-item';
       row.innerHTML = '<span class="recent-date tnum">' + formatDateLabel(dep.date) + '</span><span class="recent-amt tnum">' + fmt(dep.amount) + '</span>';
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'delbtn';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', '刪除這筆');
+      del.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (!confirm('刪除 ' + formatDateLabel(dep.date) + ' 的 ' + fmt(dep.amount) + ' 這筆入帳?')) return;
+        saveDepositsList(loadDeposits().filter(function (d) { return d.id !== dep.id; }));
+        resetReconForm();
+        renderRecon();
+        document.getElementById('reconToast').textContent = '已刪除 ' + fmt(dep.amount) + ',尚未入帳 ' + fmt(currentOutstanding(selectedReconPlatform));
+      });
+      row.appendChild(del);
       row.addEventListener('click', function () {
         loadDepositIntoForm(dep);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2122,15 +2466,24 @@
   }
 
   function renderRecon() {
-    populateReconPlatformSelect();
-    renderOpeningBalance();
-    document.getElementById('reconIntro').textContent =
-      reconPlatformLabel(selectedReconPlatform) + ' 逐日累加,不配對——預估入帳金額自動從「今日輸入」帶入,只需要記銀行實際入帳。';
+    renderFleetRow('reconFleetRow', selectedReconPlatform, function (p) {
+      selectedReconPlatform = p;
+      document.getElementById('reconToast').textContent = '';
+      resetReconForm();
+      renderRecon();
+    });
+    var name = reconPlatformLabel(selectedReconPlatform);
+    document.getElementById('reconIntro').textContent = selectedReconPlatform === '568' ? '568 會從每天輸入自動累加,這裡只記銀行實際入帳。'
+      : AUTO_DEPOSIT_PLATFORMS.indexOf(selectedReconPlatform) !== -1 ? name + ' 在收入支出頁存檔時會自動記為已入帳。'
+      : name + ' 從每天輸入自動累加,這裡只記銀行實際入帳。';
+    var ob = getOpeningBalance(selectedReconPlatform);
+    document.getElementById('reconOpeningHint').textContent = ob && ob.amount ? '期初待收款:' + ob.date.replace(/-/g, '/') + ' 起 ' + fmt(ob.amount) + '(右上齒輪 › 期初待收款)' : '';
+    document.getElementById('reconListTitle').textContent = name + ' 入帳紀錄';
     var rows = buildReconRows(selectedReconPlatform);
     var outstanding = rows.length ? rows[rows.length - 1].cumulative : 0;
     var el = document.getElementById('reconOutstanding');
     el.textContent = fmt(outstanding);
-    el.className = 'v tnum ' + (outstanding < 0 ? 'neg' : 'pos');
+    el.className = 'tnum ' + (outstanding < 0 ? 'neg' : 'pos');
     renderDepositList();
     renderReconAccordion(rows);
   }
@@ -2296,6 +2649,11 @@
       .reduce(function (s, a) { var b = computeAccountBalance(a); return s + (a.type === 'credit' ? -b : b); }, 0);
     document.getElementById('accountsTotalBalance').textContent = fmt(total);
   }
+
+  document.getElementById('sortAccountsBtn').addEventListener('click', function () {
+    var on = document.getElementById('accountList').classList.toggle('sorting');
+    this.textContent = on ? '完成' : '編輯排序';
+  });
 
   function moveAccount(id, dir) {
     var accounts = loadAccounts();
