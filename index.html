@@ -379,6 +379,8 @@
       <div style="padding:0 16px 100px;">
         <button type="button" class="btn" id="exportBtn">匯出 JSON</button>
         <p class="settings-hint" style="margin-top:8px">匯出一個檔案存到 iCloud Drive / Google Drive,換裝置或需要還原時用「匯入備份」讀回來。</p>
+        <button type="button" class="chipbtn" id="autoOpenBtn" style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:52px"><span>自動抓收工資料</span><span>›</span></button>
+        <button type="button" class="chipbtn" id="dayImportOpenBtn" style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:52px"><span>匯入當天收工資料</span><span>›</span></button>
         <button type="button" class="chipbtn" id="openingOpenBtn" style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;min-height:52px"><span>期初待收款</span><span>›</span></button>
         <div class="card">
           <h2>匯入備份</h2>
@@ -418,6 +420,42 @@
         </div>
       </div>
     </div>
+    <div id="settingsAuto" style="display:none">
+      <div class="detail-overlay-header"><button type="button" class="btn ghost small" id="autoBackBtn">‹ 上一頁</button><span>自動抓收工資料</span><button type="button" class="btn ghost small" id="autoCloseBtn">關閉</button></div>
+      <div style="padding:0 16px 100px;">
+        <p class="settings-hint">打開 App 時自動抓最近 7 天。網址和密鑰只存在這支手機,不會進匯出的備份檔。</p>
+        <div class="recon-field"><label for="autoUrl">網址</label><input type="text" id="autoUrl" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div class="recon-field"><label for="autoToken">密鑰</label><input type="password" id="autoToken" autocomplete="off"></div>
+        <button type="button" class="btn" id="autoSaveBtn" style="margin-top:8px">儲存並抓一次</button>
+        <button type="button" class="btn ghost small" id="autoOffBtn" style="width:100%;margin-top:8px">停用(清掉網址和密鑰)</button>
+        <div id="autoStatus" style="white-space:pre-wrap;line-height:1.7;margin-top:14px"></div>
+        <div id="autoPendingList"></div>
+        <button type="button" class="btn ghost small" id="autoUndoBtn" style="width:100%;margin-top:14px;display:none">還原上次自動填入</button>
+      </div>
+    </div>
+    <div id="settingsDayImport" style="display:none">
+      <div class="detail-overlay-header"><button type="button" class="btn ghost small" id="dayImportBackBtn">‹ 上一頁</button><span>匯入當天資料</span><button type="button" class="btn ghost small" id="dayImportCloseBtn">關閉</button></div>
+      <div style="padding:0 16px 100px;">
+        <p class="settings-hint">貼上 Muse 給的 JSON 或 CSV,或選檔案。一次一天,按「檢查內容」不會寫入。</p>
+        <div class="recon-field"><textarea id="dayImportText" rows="8" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="貼在這裡" style="width:100%;box-sizing:border-box"></textarea></div>
+        <button type="button" class="btn ghost small" id="dayImportFileBtn" style="width:100%;margin-bottom:8px">選擇檔案(.json / .csv)</button>
+        <input type="file" id="dayImportFile" accept=".json,.csv,application/json,text/csv,text/plain" style="display:none">
+        <button type="button" class="btn" id="dayImportCheckBtn">檢查內容</button>
+        <div id="dayImportPreview" class="card" style="display:none;margin-top:14px">
+          <div id="dayImportPreviewText" style="white-space:pre-wrap;line-height:1.7"></div>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button type="button" class="btn ghost small" id="dayImportCancelBtn" style="flex:1">取消</button>
+            <button type="button" class="btn small" id="dayImportConfirmBtn" style="flex:1">確認寫入</button>
+          </div>
+        </div>
+        <div id="dayImportResult" class="card" style="display:none;margin-top:14px">
+          <h2>寫入結果</h2>
+          <div class="recon-field"><textarea id="dayImportResultText" rows="12" readonly style="width:100%;box-sizing:border-box"></textarea></div>
+          <button type="button" class="btn" id="dayImportCopyBtn">複製結果</button>
+        </div>
+        <button type="button" class="btn ghost small" id="dayImportUndoBtn" style="width:100%;margin-top:14px;display:none">還原上次匯入</button>
+      </div>
+    </div>
     <div id="settingsOpening" style="display:none">
       <div class="detail-overlay-header"><button type="button" class="btn ghost small" id="openingBackBtn">‹ 上一頁</button><span>期初待收款</span><button type="button" class="btn ghost small" id="openingCloseBtn">關閉</button></div>
       <div style="padding:0 16px 100px;">
@@ -434,6 +472,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div id="autoBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);width:calc(100% - 24px);max-width:456px;z-index:25;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 10px;align-items:center;gap:8px">
+    <button type="button" id="autoBarText" style="flex:1;background:none;border:0;color:var(--ink);text-align:left;font-size:14px;cursor:pointer"></button>
+    <button type="button" class="btn ghost small" id="autoBarClose" aria-label="關閉提示">✕</button>
   </div>
 
   <div id="tab-today">
@@ -1616,6 +1659,8 @@
   function showSettingsPage(opening) {
     document.getElementById('settingsMain').style.display = opening ? 'none' : 'block';
     document.getElementById('settingsOpening').style.display = opening ? 'block' : 'none';
+    document.getElementById('settingsDayImport').style.display = 'none';
+    document.getElementById('settingsAuto').style.display = 'none';
     settingsPanel.scrollTop = 0;
   }
   function closeSettings() {
@@ -3420,6 +3465,8 @@
     data[INCOME_CATEGORY_LABELS_KEY] = loadIncomeCategoryLabels();
     data[TRANSFERS_KEY] = loadTransfers();
     data[PROJECTS_KEY] = loadProjects();
+    var importMeta = readJSON(IMPORT_META_KEY, {});
+    if (Object.keys(importMeta).length) data[IMPORT_META_KEY] = importMeta;
     var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -3490,6 +3537,9 @@
         if (data[CATEGORY_LABELS_KEY]) { saveCategoryLabels(data[CATEGORY_LABELS_KEY]); }
         if (data[INCOME_CATEGORY_LABELS_KEY]) { saveIncomeCategoryLabels(data[INCOME_CATEGORY_LABELS_KEY]); }
         if (data[LABELS_KEY]) { saveLabels(data[LABELS_KEY]); }
+        if (data[IMPORT_META_KEY]) {
+          localStorage.setItem(IMPORT_META_KEY, JSON.stringify(Object.assign(readJSON(IMPORT_META_KEY, {}), data[IMPORT_META_KEY])));
+        }
         applyLabels();
         loadDateIntoForm(editingDate);
         renderCalendar();
@@ -3502,10 +3552,562 @@
     e.target.value = '';
   });
 
+  // ---- 匯入當天收工資料(Muse 派單助理用) ----
+  // 平台欄位存的是「實拿淨額」,寫進原本的每日紀錄;趟數、總營業額、本週累計、備註另外存,不改原本資料格式。
+  var IMPORT_META_KEY = 'taxiLedgerImportMeta';
+  var IMPORT_BACKUP_KEY = 'taxiLedgerImportBackup';
+  var IMPORT_PLATFORMS = {
+    'uber':'uber', 'yoxi':'yoxi', 'yoxi綁定':'yoxi', 'yoxi現金':'yoxicash',
+    '直客':'direct', 'bolt':'bolt', '其他':'other', '小費':'other',
+    '568現金':'cash568', '568綁定':'online568' // 跟手動輸入一樣填抽成前金額
+  };
+  var IMPORT_AUTO_DEPOSIT = ['cash568', 'direct', 'other', 'yoxicash']; // 跟手動儲存一樣自動記入帳
+  var IMPORT_FIELDS = ['日期','平台','趟數','實拿淨額','總營業額','本週累計','里程','備註'];
+  var importPlan = null;
+
+  function readJSON(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (e) { return fallback; }
+  }
+
+  function parseCSV(text) {
+    var rows = [], row = [], cell = '', quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else cell += c;
+      } else if (c === '"' && cell === '') quoted = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (quoted) throw new Error('CSV 的引號沒有成對');
+    row.push(cell); rows.push(row);
+    return rows.filter(function (r) { return r.some(function (v) { return v.trim() !== ''; }); });
+  }
+
+  function checkFields(obj, allowed) {
+    Object.keys(obj).forEach(function (k) {
+      if (allowed.indexOf(k) === -1) throw new Error('不認得的欄位「' + k + '」');
+    });
+  }
+
+  function importNumber(v, name, required) {
+    if (v === undefined || v === null || String(v).trim() === '') {
+      if (required) throw new Error(name + ' 沒有填');
+      return null;
+    }
+    var n = Number(String(v).trim());
+    if (!isFinite(n) || n < 0) throw new Error(name + ' 不是 0 以上的數字:' + v);
+    return n;
+  }
+
+  function parseDayImport(text) {
+    text = text.replace(/^\uFEFF/, '').trim().replace(/^```[a-z]*\s*/i, '').replace(/\s*```$/, '').trim();
+    if (!text) throw new Error('還沒有貼內容');
+    var records = [];
+    if (text.charAt(0) === '{') {
+      var obj;
+      try { obj = JSON.parse(text); } catch (e) { throw new Error('JSON 格式錯誤(常見原因:用了全形引號或少逗號)'); }
+      checkFields(obj, ['日期','平台','本週累計','里程','備註']);
+      if (!Array.isArray(obj['平台']) || !obj['平台'].length) throw new Error('「平台」要是至少一筆的清單');
+      obj['平台'].forEach(function (p) {
+        if (!p || typeof p !== 'object') throw new Error('「平台」清單裡每一筆都要是物件');
+        checkFields(p, ['平台','趟數','實拿淨額','總營業額']);
+        records.push(Object.assign({ '日期': obj['日期'], '本週累計': obj['本週累計'], '里程': obj['里程'], '備註': obj['備註'] }, p));
+      });
+    } else {
+      var rows = parseCSV(text);
+      var head = rows[0].map(function (h) { return h.trim(); });
+      ['日期','平台','實拿淨額'].forEach(function (k) {
+        if (head.indexOf(k) === -1) throw new Error('CSV 第一行缺少欄位「' + k + '」');
+      });
+      var seenHead = {};
+      head.forEach(function (h) {
+        if (IMPORT_FIELDS.indexOf(h) === -1) throw new Error('不認得的欄位「' + h + '」');
+        if (seenHead[h]) throw new Error('欄位重複:' + h);
+        seenHead[h] = true;
+      });
+      rows.slice(1).forEach(function (r) {
+        if (r.length !== head.length) throw new Error('CSV 有一行的欄數跟第一行不一樣:' + r.join(','));
+        var rec = {};
+        head.forEach(function (h, i) { rec[h] = r[i].trim(); });
+        records.push(rec);
+      });
+      if (!records.length) throw new Error('CSV 只有標題,沒有資料');
+    }
+
+    var out = { date: '', rows: [], weekTotal: null, mileage: null, note: '' };
+    var used = {};
+    records.forEach(function (rec) {
+      var m = String(rec['日期'] || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+      if (!m) throw new Error('日期要寫成 2026-12-24 這種格式');
+      var date = m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3]);
+      if (formatDateStr(parseKey(date)) !== date) throw new Error('沒有這一天:' + date);
+      if (date > todayKey()) throw new Error('日期是未來:' + date);
+      if (out.date && out.date !== date) throw new Error('一次只能匯入一天');
+      out.date = date;
+
+      var name = String(rec['平台'] || '').trim();
+      var key = IMPORT_PLATFORMS[name.toLowerCase().replace(/\s+/g, '')];
+      if (!key) throw new Error('不認得的平台「' + name + '」(可用:Uber、yoxi、yoxi現金、568現金、568綁定、Bolt、直客、小費)');
+      if (used[key]) throw new Error('平台重複:' + name);
+      used[key] = true;
+      out.rows.push({
+        key: key,
+        net: importNumber(rec['實拿淨額'], name + ' 實拿淨額', true),
+        trips: importNumber(rec['趟數'], name + ' 趟數'),
+        gross: importNumber(rec['總營業額'], name + ' 總營業額')
+      });
+
+      [['weekTotal','本週累計'], ['mileage','里程']].forEach(function (f) {
+        var n = importNumber(rec[f[1]], f[1]);
+        if (n === null) return;
+        if (out[f[0]] !== null && out[f[0]] !== n) throw new Error(f[1] + ' 每一行要一樣(或只填第一行)');
+        out[f[0]] = n;
+      });
+      var note = String(rec['備註'] || '').trim();
+      if (note && out.note && out.note !== note) throw new Error('備註每一行要一樣(或只填第一行)');
+      if (note) out.note = note;
+    });
+    return out;
+  }
+
+  function sumOrNull(rows, field) {
+    var have = rows.filter(function (r) { return r[field] !== null; });
+    return have.length ? have.reduce(function (a, r) { return a + r[field]; }, 0) : null;
+  }
+
+  function showImportPreview(plan) {
+    var labels = loadLabels();
+    var entry = getEntry(plan.date) || {};
+    var meta = readJSON(IMPORT_META_KEY, {})[plan.date];
+    var exists = !!(meta || entry.mileage || ids.some(function (id) { return entry[id]; }));
+    var lines = [dayLabel(plan.date) + '(' + plan.date + ')', ''];
+    if (exists) {
+      lines.push('⚠️ 這天已經有資料:');
+      DISPLAY_ORDER.forEach(function (id) { if (entry[id]) lines.push('  ' + labels[id] + ' ' + fmt(entry[id])); });
+      if (entry.mileage) lines.push('  里程 ' + entry.mileage);
+      if (meta) lines.push('  (上次匯入時間 ' + new Date(meta.importedAt).toLocaleString('zh-TW') + ')');
+      lines.push('', '覆蓋後的變化(是取代,不是相加):');
+    } else {
+      lines.push('要寫入:');
+    }
+    plan.rows.forEach(function (r) {
+      lines.push('  ' + labels[r.key] + ' ' + (exists ? fmt(entry[r.key] || 0) + ' → ' : '') + fmt(r.net));
+    });
+    if (plan.mileage !== null) lines.push('  里程 ' + (exists ? (entry.mileage || 0) + ' → ' : '') + plan.mileage);
+    var kept = DISPLAY_ORDER.filter(function (id) {
+      return entry[id] && !plan.rows.some(function (r) { return r.key === id; });
+    });
+    if (kept.length) lines.push('', '這次沒給、保留原值:' + kept.map(function (id) { return labels[id] + ' ' + fmt(entry[id]); }).join('、'));
+    document.getElementById('dayImportPreviewText').textContent = lines.join('\n');
+    document.getElementById('dayImportConfirmBtn').textContent = exists ? '覆蓋' : '確認寫入';
+    document.getElementById('dayImportPreview').style.display = 'block';
+  }
+
+  function backupDay(plan) {
+    var meta = readJSON(IMPORT_META_KEY, {});
+    var platforms = plan.rows.map(function (r) { return r.key; }).filter(function (k) { return IMPORT_AUTO_DEPOSIT.indexOf(k) !== -1; });
+    return {
+      date: plan.date,
+      entry: getEntry(plan.date) || null,
+      platforms: platforms,
+      deposits: loadDeposits().filter(function (d) { return d.date === plan.date && platforms.indexOf(d.platform) !== -1; }),
+      meta: meta[plan.date] || null
+    };
+  }
+
+  function restoreDay(b) {
+    var days = loadDays().filter(function (d) { return d.date !== b.date; });
+    if (b.entry) days.push(b.entry);
+    saveDays(days);
+    var deposits = loadDeposits().filter(function (d) { return d.date !== b.date || b.platforms.indexOf(d.platform) === -1; });
+    saveDepositsList(deposits.concat(b.deposits));
+    var meta = readJSON(IMPORT_META_KEY, {});
+    if (b.meta) meta[b.date] = b.meta; else delete meta[b.date];
+    localStorage.setItem(IMPORT_META_KEY, JSON.stringify(meta));
+  }
+
+  function writeDayImport(plan) {
+    var backup = backupDay(plan);
+    localStorage.setItem(IMPORT_BACKUP_KEY, JSON.stringify(backup)); // 備份寫不進去就直接中止,什麼都不改
+    try {
+      var changes = {};
+      plan.rows.forEach(function (r) { changes[r.key] = r.net; });
+      if (plan.mileage !== null) changes.mileage = plan.mileage;
+      if (!backup.entry) { // 新的一天:欄位補齊,跟手動儲存的格式一樣
+        var blank = {};
+        ids.forEach(function (id) { blank[id] = 0; });
+        changes = Object.assign(blank, { startTime: '', endTime: '', mileage: 0, dayOff: false }, changes);
+      }
+      patchEntry(plan.date, changes);
+      plan.rows.forEach(function (r) {
+        if (IMPORT_AUTO_DEPOSIT.indexOf(r.key) !== -1) upsertAutoDeposit(r.key, r.net, plan.date);
+      });
+
+      var meta = readJSON(IMPORT_META_KEY, {});
+      var old = meta[plan.date] || { platforms: {} };
+      var platforms = Object.assign({}, old.platforms);
+      plan.rows.forEach(function (r) { platforms[r.key] = { trips: r.trips, net: r.net, gross: r.gross }; });
+      meta[plan.date] = {
+        platforms: platforms,
+        weekTotal: plan.weekTotal !== null ? plan.weekTotal : (old.weekTotal === undefined ? null : old.weekTotal),
+        note: plan.note || old.note || '',
+        importedAt: new Date().toISOString()
+      };
+      localStorage.setItem(IMPORT_META_KEY, JSON.stringify(meta));
+
+      // 讀回來核對
+      var saved = getEntry(plan.date);
+      plan.rows.forEach(function (r) { if (!saved || saved[r.key] !== r.net) throw new Error('讀回來的金額不一致'); });
+    } catch (err) {
+      restoreDay(backup);
+      throw err;
+    }
+    return backup;
+  }
+
+  // 全部從寫入後的 App 資料讀回來,給 Muse 對帳
+  function buildImportResult(plan) {
+    var labels = loadLabels();
+    var saved = getEntry(plan.date);
+    var start = formatDateStr(getWeekRange(parseKey(plan.date)).start);
+    var week = loadDays().filter(function (d) { return d.date >= start && d.date <= plan.date; })
+      .reduce(function (a, d) { return a + dayEstimatedTotal(d); }, 0);
+    var total = plan.rows.reduce(function (a, r) { return a + saved[r.key]; }, 0);
+    var trips = sumOrNull(plan.rows, 'trips'), gross = sumOrNull(plan.rows, 'gross');
+    var lines = ['【匯入結果】成功', '日期:' + plan.date, '寫入筆數:' + plan.rows.length];
+    plan.rows.forEach(function (r) {
+      lines.push('- ' + labels[r.key] + ':實拿 ' + saved[r.key] + (r.trips !== null ? ',趟數 ' + r.trips : '') + (r.gross !== null ? ',營業額 ' + r.gross : ''));
+    });
+    lines.push('匯入實拿總額:' + total);
+    if (trips !== null) lines.push('匯入趟數合計:' + trips);
+    if (gross !== null) lines.push('匯入總營業額合計:' + gross);
+    lines.push('App 當天實拿總額(含沒匯入的平台):' + dayEstimatedTotal(saved));
+    lines.push('App 本週累計(' + start + ' 到 ' + plan.date + ',實拿):' + week);
+    if (plan.weekTotal !== null) lines.push('匯入的本週累計:' + plan.weekTotal + '(與 App 差 ' + (Math.round((plan.weekTotal - week) * 100) / 100) + ')');
+    if (plan.mileage !== null) lines.push('里程:' + saved.mileage);
+    if (plan.note) lines.push('備註:' + plan.note);
+    return lines.join('\n');
+  }
+
+  function refreshAfterImport(date) {
+    loadDateIntoForm(date);
+    renderHome();
+    renderStats();
+  }
+
+  function resetImportView() {
+    importPlan = null;
+    document.getElementById('dayImportPreview').style.display = 'none';
+    document.getElementById('dayImportResult').style.display = 'none';
+  }
+
+  function updateImportUndoBtn() {
+    var b = readJSON(IMPORT_BACKUP_KEY, null);
+    var btn = document.getElementById('dayImportUndoBtn');
+    btn.style.display = b ? 'block' : 'none';
+    if (b) btn.textContent = '還原上次匯入(' + backupDates(b) + ')';
+  }
+
+  document.getElementById('dayImportOpenBtn').addEventListener('click', function () {
+    showSettingsPage(false);
+    document.getElementById('settingsMain').style.display = 'none';
+    document.getElementById('settingsDayImport').style.display = 'block';
+    resetImportView();
+    updateImportUndoBtn();
+  });
+  document.getElementById('dayImportBackBtn').addEventListener('click', function () { showSettingsPage(false); });
+  document.getElementById('dayImportCloseBtn').addEventListener('click', closeSettings);
+  document.getElementById('dayImportText').addEventListener('input', resetImportView);
+  document.getElementById('dayImportFileBtn').addEventListener('click', function () {
+    document.getElementById('dayImportFile').click();
+  });
+  document.getElementById('dayImportFile').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      document.getElementById('dayImportText').value = reader.result;
+      document.getElementById('dayImportCheckBtn').click();
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+  document.getElementById('dayImportCheckBtn').addEventListener('click', function () {
+    resetImportView();
+    try {
+      importPlan = parseDayImport(document.getElementById('dayImportText').value);
+      showImportPreview(importPlan);
+    } catch (err) {
+      importPlan = null;
+      alert('沒有匯入:' + err.message);
+    }
+  });
+  document.getElementById('dayImportCancelBtn').addEventListener('click', resetImportView);
+  document.getElementById('dayImportConfirmBtn').addEventListener('click', function () {
+    if (!importPlan) return;
+    var plan = importPlan;
+    try {
+      writeDayImport(plan);
+    } catch (err) {
+      resetImportView();
+      alert('匯入失敗,這天維持原本的資料:' + err.message);
+      return;
+    }
+    resetImportView();
+    document.getElementById('dayImportText').value = '';
+    document.getElementById('dayImportResultText').value = buildImportResult(plan);
+    document.getElementById('dayImportResult').style.display = 'block';
+    updateImportUndoBtn();
+    refreshAfterImport(plan.date);
+  });
+  document.getElementById('dayImportCopyBtn').addEventListener('click', function () {
+    var box = document.getElementById('dayImportResultText');
+    var btn = this;
+    function done() { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製結果'; }, 1500); }
+    function manual() { box.focus(); box.select(); btn.textContent = '請長按文字手動複製'; }
+    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(done, manual); else manual();
+  });
+  document.getElementById('dayImportUndoBtn').addEventListener('click', function () {
+    var b = readJSON(IMPORT_BACKUP_KEY, null);
+    if (!b) return;
+    var dates = undoImport(b);
+    if (!dates) return;
+    resetImportView();
+    updateImportUndoBtn();
+  });
+
+  // ---- 打開 App 自動抓收工資料(唯讀窗口:04_Tools/TaxiLedgerFeed) ----
+  var AUTO_CONFIG_KEY = 'taxiLedgerAutoConfig';
+  var AUTO_SEEN_KEY = 'taxiLedgerAutoSeen'; // 每天處理過的那份資料,同一份不再填、不再問
+  var autoPending = [];
+  var autoNotes = [];
+  var autoBusy = false;
+  var autoLastRun = 0;
+  var autoBarTimer = null;
+
+  function backupDates(b) { return [].concat(b).map(function (x) { return x.date; }).join('、'); }
+
+  function undoImport(b) {
+    var dates = backupDates(b);
+    if (!confirm('把 ' + dates + ' 還原成寫入前的樣子?之後你在這些天手動改的內容也會一起還原。')) return null;
+    [].concat(b).reverse().forEach(restoreDay);
+    localStorage.removeItem(IMPORT_BACKUP_KEY);
+    refreshAfterImport(editingDate);
+    alert('已還原 ' + dates);
+    return dates;
+  }
+
+  function markSeen(date, sig) {
+    var seen = readJSON(AUTO_SEEN_KEY, {});
+    seen[date] = sig;
+    localStorage.setItem(AUTO_SEEN_KEY, JSON.stringify(seen));
+  }
+
+  // 畫面上有打到一半還沒儲存的東西時,不要自己蓋掉
+  function formDirty(date) {
+    if (date !== editingDate) return false;
+    if (Object.keys(addPending).length) return true;
+    var e = getEntry(date) || {};
+    return ids.some(function (id) { return num(id) !== (e[id] || 0); }) || num('mileage') !== (e.mileage || 0);
+  }
+
+  // 把抓到的一天跟 App 現有資料比對
+  function comparePulled(day) {
+    var labels = loadLabels();
+    var e = getEntry(day.date) || {};
+    var plan = { date: day.date, rows: [], weekTotal: null, mileage: null, note: '' };
+    var lines = [], conflict = false;
+    function add(value, old, label) {
+      if (value === null || value === undefined || value === old) return false;
+      lines.push(label + ' ' + old + ' → ' + value);
+      if (old) conflict = true;
+      return true;
+    }
+
+    var target = Object.assign({}, day.amounts);
+    if (day.yoxiTotal !== null && day.yoxiTotal !== undefined) { // 截圖只有 yoxi 合計
+      var cash = target.yoxicash !== undefined ? target.yoxicash : (e.yoxicash || 0);
+      if (day.yoxiTotal >= cash) target.yoxi = day.yoxiTotal - cash;
+      else { target.yoxi = day.yoxiTotal; target.yoxicash = 0; }
+    }
+    DISPLAY_ORDER.forEach(function (key) {
+      if (add(target[key], e[key] || 0, labels[key])) plan.rows.push({ key: key, net: target[key], trips: null, gross: null });
+    });
+    if (add(day.mileage, e.mileage || 0, '里程')) plan.mileage = day.mileage;
+    return { plan: plan, lines: lines, conflict: conflict };
+  }
+
+  function validPulled(day) {
+    if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || day.date > todayKey()) return false;
+    if (!day.amounts || typeof day.amounts !== 'object') return false;
+    function ok(v) { return v === null || v === undefined || (typeof v === 'number' && isFinite(v) && v >= 0); }
+    return Object.keys(day.amounts).every(function (k) { return ids.indexOf(k) !== -1 && ok(day.amounts[k]); }) &&
+      ok(day.yoxiTotal) && ok(day.mileage);
+  }
+
+  function handlePulled(days) {
+    var seen = readJSON(AUTO_SEEN_KEY, {});
+    var filled = [], backups = [];
+    autoPending = []; autoNotes = [];
+    days.forEach(function (day) {
+      if (!validPulled(day)) { autoNotes.push('有一天的資料格式不對,沒有使用'); return; }
+      if (day.notes && day.notes.length) autoNotes.push(day.date + ':' + day.notes.join('、'));
+      var sig = JSON.stringify([day.amounts, day.yoxiTotal, day.mileage]);
+      if (seen[day.date] === sig) return;
+      var c = comparePulled(day);
+      if (!c.lines.length) { markSeen(day.date, sig); return; }
+      if (c.conflict || formDirty(day.date)) { autoPending.push({ day: day, sig: sig, lines: c.lines }); return; }
+      try {
+        backups.push(writeDayImport(c.plan));
+        markSeen(day.date, sig);
+        filled.push(day.date);
+      } catch (err) {
+        autoNotes.push(day.date + ':寫入失敗,維持原資料(' + err.message + ')');
+      }
+    });
+    if (backups.length) {
+      localStorage.setItem(IMPORT_BACKUP_KEY, JSON.stringify(backups));
+      var keepEditing = formDirty(editingDate) && filled.indexOf(editingDate) === -1;
+      if (!keepEditing) refreshAfterImport(editingDate);
+      else { renderHome(); renderStats(); }
+    }
+    return filled;
+  }
+
+  function showAutoBar(text, sticky) {
+    var bar = document.getElementById('autoBar');
+    document.getElementById('autoBarText').textContent = text;
+    bar.style.display = 'flex';
+    clearTimeout(autoBarTimer);
+    if (!sticky) autoBarTimer = setTimeout(function () { bar.style.display = 'none'; }, 5000);
+  }
+
+  function renderAutoPage(status) {
+    var box = document.getElementById('autoStatus');
+    if (status !== undefined) box.textContent = [status].concat(autoNotes).join('\n');
+    var list = document.getElementById('autoPendingList');
+    list.textContent = '';
+    autoPending.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.style.marginTop = '14px';
+      var text = document.createElement('div');
+      text.style.whiteSpace = 'pre-wrap';
+      text.style.lineHeight = '1.7';
+      text.textContent = '⚠️ ' + dayLabel(item.day.date) + ' 數字不一樣:\n' + item.lines.join('\n');
+      var actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:8px;margin-top:12px';
+      [['保留原值', 'btn ghost small', false], ['覆蓋', 'btn small', true]].forEach(function (def) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = def[1]; b.textContent = def[0]; b.style.flex = '1';
+        b.addEventListener('click', function () { resolvePending(item, def[2]); });
+        actions.appendChild(b);
+      });
+      card.appendChild(text); card.appendChild(actions);
+      list.appendChild(card);
+    });
+    var backup = readJSON(IMPORT_BACKUP_KEY, null);
+    var undo = document.getElementById('autoUndoBtn');
+    undo.style.display = backup ? 'block' : 'none';
+    if (backup) undo.textContent = '還原上次寫入(' + backupDates(backup) + ')';
+  }
+
+  function resolvePending(item, overwrite) {
+    if (overwrite) {
+      try {
+        writeDayImport(comparePulled(item.day).plan); // 按下去當下重新比對
+        if (item.day.date === editingDate || !formDirty(editingDate)) refreshAfterImport(editingDate);
+      } catch (err) { alert('寫入失敗,維持原資料:' + err.message); return; }
+    }
+    markSeen(item.day.date, item.sig);
+    autoPending = autoPending.filter(function (p) { return p !== item; });
+    if (!autoPending.length) document.getElementById('autoBar').style.display = 'none';
+    renderAutoPage((overwrite ? '已覆蓋 ' : '保留原值 ') + item.day.date);
+  }
+
+  function autoPull(manual) {
+    var config = readJSON(AUTO_CONFIG_KEY, null);
+    if (!config) return;
+    if (autoBusy) { if (manual) renderAutoPage('上一次還在抓,等一下再按'); return; }
+    if (!manual && Date.now() - autoLastRun < 60000) return;
+    autoBusy = true; autoLastRun = Date.now();
+    if (manual) renderAutoPage('抓取中…');
+    // 用 POST + text/plain:密鑰不放網址、不會被 service worker 快取
+    var abort = new AbortController();
+    var timer = setTimeout(function () { abort.abort(); }, 20000);
+    fetch(config.url, { signal: abort.signal, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: config.token }) })
+      .then(function (r) { if (!r.ok) throw new Error('伺服器回應 ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (!data.ok || !Array.isArray(data.days)) throw new Error(data.error || '回傳內容看不懂');
+        var filled = handlePulled(data.days);
+        var status = filled.length ? '已自動填入:' + filled.join('、') : '沒有要新填的資料';
+        renderAutoPage(status + '\n最後抓取 ' + new Date().toLocaleString('zh-TW'));
+        if (autoPending.length) showAutoBar('有 ' + autoPending.length + ' 天數字不一樣,點這裡決定', true);
+        else if (autoNotes.length) showAutoBar('有資料要看一下,點這裡', true);
+        else if (filled.length) showAutoBar('已自動填入 ' + filled.join('、'), false);
+      })
+      .catch(function (err) {
+        renderAutoPage('抓取失敗:' + (err.name === 'AbortError' ? '超過 20 秒沒回應' : err.message));
+        if (navigator.onLine !== false) showAutoBar('自動抓取失敗,點這裡看原因', true);
+      })
+      .then(function () { clearTimeout(timer); autoBusy = false; });
+  }
+
+  function openAutoPage() {
+    settingsPanel.style.display = 'block';
+    showSettingsPage(false);
+    document.getElementById('settingsMain').style.display = 'none';
+    document.getElementById('settingsAuto').style.display = 'block';
+    var config = readJSON(AUTO_CONFIG_KEY, null) || {};
+    document.getElementById('autoUrl').value = config.url || '';
+    document.getElementById('autoToken').value = config.token || '';
+    renderAutoPage();
+  }
+  document.getElementById('autoOpenBtn').addEventListener('click', openAutoPage);
+  document.getElementById('autoBackBtn').addEventListener('click', function () { showSettingsPage(false); });
+  document.getElementById('autoCloseBtn').addEventListener('click', closeSettings);
+  document.getElementById('autoBarText').addEventListener('click', function () {
+    document.getElementById('autoBar').style.display = 'none';
+    openAutoPage();
+  });
+  document.getElementById('autoBarClose').addEventListener('click', function () {
+    document.getElementById('autoBar').style.display = 'none';
+  });
+  document.getElementById('autoSaveBtn').addEventListener('click', function () {
+    var url = document.getElementById('autoUrl').value.trim();
+    var token = document.getElementById('autoToken').value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) || !token) {
+      alert('網址要是 https://script.google.com/macros/s/…/exec,密鑰不能空白');
+      return;
+    }
+    localStorage.setItem(AUTO_CONFIG_KEY, JSON.stringify({ url: url, token: token }));
+    autoPull(true);
+  });
+  document.getElementById('autoOffBtn').addEventListener('click', function () {
+    localStorage.removeItem(AUTO_CONFIG_KEY);
+    document.getElementById('autoUrl').value = '';
+    document.getElementById('autoToken').value = '';
+    autoPending = []; autoNotes = [];
+    renderAutoPage('已停用');
+  });
+  document.getElementById('autoUndoBtn').addEventListener('click', function () {
+    var b = readJSON(IMPORT_BACKUP_KEY, null);
+    if (b && undoImport(b)) renderAutoPage('已還原');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') autoPull(false);
+  });
+
   applyLabels();
   loadDateIntoForm(todayKey());
   var lastTab = localStorage.getItem('taxiLedgerLastTab') || 'today';
   switchTab(lastTab);
+  autoPull(false);
 
   if ('serviceWorker' in navigator) {
     var swHadControllerAtLoad = !!navigator.serviceWorker.controller;
