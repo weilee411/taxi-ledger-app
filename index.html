@@ -3738,6 +3738,8 @@
       var changes = {};
       plan.rows.forEach(function (r) { changes[r.key] = r.net; });
       if (plan.mileage !== null) changes.mileage = plan.mileage;
+      if (plan.startTime) changes.startTime = plan.startTime; // 只有自動抓取會帶時間
+      if (plan.endTime) changes.endTime = plan.endTime;
       if (!backup.entry) { // 新的一天:欄位補齊,跟手動儲存的格式一樣
         var blank = {};
         ids.forEach(function (id) { blank[id] = 0; });
@@ -3908,6 +3910,11 @@
     localStorage.setItem(AUTO_SEEN_KEY, JSON.stringify(seen));
   }
 
+  function markHandled(item) {
+    markSeen(item.day.date, item.sig);
+    markSeen(item.day.date + '|time', item.timeSig);
+  }
+
   // 畫面上有打到一半還沒儲存的東西時,不要自己蓋掉
   function formDirty(date) {
     if (date !== editingDate) return false;
@@ -3916,8 +3923,8 @@
     return ids.some(function (id) { return num(id) !== (e[id] || 0); }) || num('mileage') !== (e.mileage || 0);
   }
 
-  // 把抓到的一天跟 App 現有資料比對
-  function comparePulled(day) {
+  // 把抓到的一天跟 App 現有資料比對;金額和時間各自記「處理過」,時間更新不會把舊的金額問題再問一次
+  function comparePulled(day, skipMoney, skipTime) {
     var labels = loadLabels();
     var e = getEntry(day.date) || {};
     var plan = { date: day.date, rows: [], weekTotal: null, mileage: null, note: '' };
@@ -3929,8 +3936,8 @@
       return true;
     }
 
-    var target = Object.assign({}, day.amounts);
-    if (day.yoxiTotal !== null && day.yoxiTotal !== undefined) { // 截圖只有 yoxi 合計
+    var target = skipMoney ? {} : Object.assign({}, day.amounts);
+    if (!skipMoney && day.yoxiTotal !== null && day.yoxiTotal !== undefined) { // 截圖只有 yoxi 合計
       var cash = target.yoxicash !== undefined ? target.yoxicash : (e.yoxicash || 0);
       if (day.yoxiTotal >= cash) target.yoxi = day.yoxiTotal - cash;
       else { target.yoxi = day.yoxiTotal; target.yoxicash = 0; }
@@ -3938,7 +3945,14 @@
     DISPLAY_ORDER.forEach(function (key) {
       if (add(target[key], e[key] || 0, labels[key])) plan.rows.push({ key: key, net: target[key], trips: null, gross: null });
     });
-    if (add(day.mileage, e.mileage || 0, '里程')) plan.mileage = day.mileage;
+    if (!skipMoney && add(day.mileage, e.mileage || 0, '里程')) plan.mileage = day.mileage;
+    [['startTime', '上班'], ['endTime', '下班']].forEach(function (f) {
+      var value = day[f[0]], old = e[f[0]] || '';
+      if (skipTime || !value || value === old) return;
+      lines.push(f[1] + ' ' + (old || '--:--') + ' → ' + value);
+      if (old) conflict = true;
+      plan[f[0]] = value;
+    });
     return { plan: plan, lines: lines, conflict: conflict };
   }
 
@@ -3946,8 +3960,9 @@
     if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || day.date > todayKey()) return false;
     if (!day.amounts || typeof day.amounts !== 'object') return false;
     function ok(v) { return v === null || v === undefined || (typeof v === 'number' && isFinite(v) && v >= 0); }
+    function okTime(v) { return v === null || v === undefined || /^([01]\d|2[0-3]):[0-5]\d$/.test(v); }
     return Object.keys(day.amounts).every(function (k) { return ids.indexOf(k) !== -1 && ok(day.amounts[k]); }) &&
-      ok(day.yoxiTotal) && ok(day.mileage);
+      ok(day.yoxiTotal) && ok(day.mileage) && okTime(day.startTime) && okTime(day.endTime);
   }
 
   function handlePulled(days) {
@@ -3958,13 +3973,16 @@
       if (!validPulled(day)) { autoNotes.push('有一天的資料格式不對,沒有使用'); return; }
       if (day.notes && day.notes.length) autoNotes.push(day.date + ':' + day.notes.join('、'));
       var sig = JSON.stringify([day.amounts, day.yoxiTotal, day.mileage]);
-      if (seen[day.date] === sig) return;
-      var c = comparePulled(day);
-      if (!c.lines.length) { markSeen(day.date, sig); return; }
-      if (c.conflict || formDirty(day.date)) { autoPending.push({ day: day, sig: sig, lines: c.lines }); return; }
+      var timeSig = JSON.stringify([day.startTime || null, day.endTime || null]);
+      var item = { day: day, sig: sig, timeSig: timeSig, skipMoney: seen[day.date] === sig, skipTime: seen[day.date + '|time'] === timeSig };
+      if (item.skipMoney && item.skipTime) return;
+      var c = comparePulled(day, item.skipMoney, item.skipTime);
+      if (!c.lines.length) { markHandled(item); return; }
+      item.lines = c.lines;
+      if (c.conflict || formDirty(day.date)) { autoPending.push(item); return; }
       try {
         backups.push(writeDayImport(c.plan));
-        markSeen(day.date, sig);
+        markHandled(item);
         filled.push(day.date);
       } catch (err) {
         autoNotes.push(day.date + ':寫入失敗,維持原資料(' + err.message + ')');
@@ -4020,11 +4038,11 @@
   function resolvePending(item, overwrite) {
     if (overwrite) {
       try {
-        writeDayImport(comparePulled(item.day).plan); // 按下去當下重新比對
+        writeDayImport(comparePulled(item.day, item.skipMoney, item.skipTime).plan); // 按下去當下重新比對
         if (item.day.date === editingDate || !formDirty(editingDate)) refreshAfterImport(editingDate);
       } catch (err) { alert('寫入失敗,維持原資料:' + err.message); return; }
     }
-    markSeen(item.day.date, item.sig);
+    markHandled(item);
     autoPending = autoPending.filter(function (p) { return p !== item; });
     if (!autoPending.length) document.getElementById('autoBar').style.display = 'none';
     renderAutoPage((overwrite ? '已覆蓋 ' : '保留原值 ') + item.day.date);
